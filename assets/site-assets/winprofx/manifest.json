@@ -1,0 +1,240 @@
+{
+  "ok": 39,
+  "fail": 0,
+  "items": [
+    {
+      "url": "https://winprofx.com/assets/1-DIeaM1j-.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\1-DIeaM1j-.png",
+      "bytes": 457159,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/1-b37tFIMB.svg",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\1-b37tFIMB.svg",
+      "bytes": 11800,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/1-bkrRP4Gs.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\1-bkrRP4Gs.png",
+      "bytes": 23128,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/1-vBRujuD2.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\1-vBRujuD2.png",
+      "bytes": 65976,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/2-B9U3grJK.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\2-B9U3grJK.png",
+      "bytes": 391216,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/2-BVRJ5vxw.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\2-BVRJ5vxw.png",
+      "bytes": 66886,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/2-BZmu174o.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\2-BZmu174o.png",
+      "bytes": 21472,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/2-XNO6796a.svg",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\2-XNO6796a.svg",
+      "bytes": 10709,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/3-B6pAva7w.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\3-B6pAva7w.png",
+      "bytes": 711787,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/3-Bnog9hE_.svg",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\3-Bnog9hE_.svg",
+      "bytes": 14806,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/3-BrS3djza.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\3-BrS3djza.png",
+      "bytes": 52375,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/3-BxEErSQC.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\3-BxEErSQC.png",
+      "bytes": 12106,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/3-DjWQRoZf.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\3-DjWQRoZf.png",
+      "bytes": 19817,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/4-BWjcJ9Ar.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\4-BWjcJ9Ar.png",
+      "bytes": 62441,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/4-DWmfE6RE.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\4-DWmfE6RE.png",
+      "bytes": 28584,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/4-GH44WIwW.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\4-GH44WIwW.png",
+      "bytes": 390079,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/5-CSLDzlC2.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\5-CSLDzlC2.png",
+      "bytes": 365311,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/6-CLcKISLa.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\6-CLcKISLa.png",
+      "bytes": 93059,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/8-D2MsNZ3L.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\8-D2MsNZ3L.png",
+      "bytes": 5439,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/about-CXP4ybJ1.webm",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\about-CXP4ybJ1.webm",
+      "bytes": 3013073,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/about-video-QwEj_dXv.webm",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\about-video-QwEj_dXv.webm",
+      "bytes": 3135500,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/award-bg-BZKd-qAG.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\award-bg-BZKd-qAG.png",
+      "bytes": 895671,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/b-1-5XdWKivl.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\b-1-5XdWKivl.png",
+      "bytes": 643559,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/b-2-BZAs6UTc.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\b-2-BZAs6UTc.png",
+      "bytes": 653247,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/banner-info-icon-9Ujpu3w5.svg",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\banner-info-icon-9Ujpu3w5.svg",
+      "bytes": 8849,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/bg-BarFUFrs.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\bg-BarFUFrs.png",
+      "bytes": 1083497,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/blur-1-BExPpFx2.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\blur-1-BExPpFx2.png",
+      "bytes": 10096,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/blur-2-gifVMzYS.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\blur-2-gifVMzYS.png",
+      "bytes": 16249,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/blur-4-BTuTOatt.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\blur-4-BTuTOatt.png",
+      "bytes": 16300,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/blur-5-6qP-mrW0.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\blur-5-6qP-mrW0.png",
+      "bytes": 16510,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/blur-6-h1_0ivgy.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\blur-6-h1_0ivgy.png",
+      "bytes": 16379,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/blur-8-CWA6ykmx.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\blur-8-CWA6ykmx.png",
+      "bytes": 8760,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/demo-cta-ejliohry.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\demo-cta-ejliohry.png",
+      "bytes": 1906723,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/footer-bg-C4JB0T6H.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\footer-bg-C4JB0T6H.png",
+      "bytes": 1962384,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/footer-mobile-bg-BZLaXlDt.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\footer-mobile-bg-BZLaXlDt.png",
+      "bytes": 731764,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/logo-DMyaJWmi.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\logo-DMyaJWmi.png",
+      "bytes": 11811,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/mt5-app-D2kev_HX.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\mt5-app-D2kev_HX.png",
+      "bytes": 221521,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/assets/noise-BYP5cBe-.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\noise-BYP5cBe-.png",
+      "bytes": 49000,
+      "status": "ok"
+    },
+    {
+      "url": "https://winprofx.com/favicon.png",
+      "file": "C:\\Users\\LordSK\\Desktop\\Yash\\assets\\site-assets\\winprofx\\files\\favicon.png",
+      "bytes": 78372,
+      "status": "ok"
+    }
+  ]
+}

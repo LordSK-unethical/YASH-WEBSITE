@@ -1,0 +1,387 @@
+{
+  "testedAt": "2026-12-18T16:55:36.908Z",
+  "viewports": [
+    {
+      "w": 1920,
+      "h": 1080,
+      "overflow": 0,
+      "cards": [
+        {
+          "label": "Join Cartel FX on Telegram",
+          "inFirstViewport": true,
+          "top": 366,
+          "bottom": 424
+        },
+        {
+          "label": "Follow on Instagram",
+          "inFirstViewport": true,
+          "top": 432,
+          "bottom": 490
+        },
+        {
+          "label": "Basic Mentorship",
+          "inFirstViewport": true,
+          "top": 498,
+          "bottom": 555
+        },
+        {
+          "label": "1-on-1 Mentorship",
+          "inFirstViewport": true,
+          "top": 563,
+          "bottom": 621
+        },
+        {
+          "label": "WinProFX",
+          "inFirstViewport": true,
+          "top": 664,
+          "bottom": 733
+        },
+        {
+          "label": "Pipstone",
+          "inFirstViewport": true,
+          "top": 733,
+          "bottom": 802
+        }
+      ],
+      "pageHeight": 5297,
+      "h1Count": 1,
+      "allSixVisible": true,
+      "errors": []
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "overflow": 0,
+      "cards": [
+        {
+          "label": "Join Cartel FX on Telegram",
+          "inFirstViewport": true,
+          "top": 276,
+          "bottom": 335
+        },
+        {
+          "label": "Follow on Instagram",
+          "inFirstViewport": true,
+          "top": 343,
+          "bottom": 400
+        },
+        {
+          "label": "Basic Mentorship",
+          "inFirstViewport": true,
+          "top": 408,
+          "bottom": 466
+        },
+        {
+          "label": "1-on-1 Mentorship",
+          "inFirstViewport": true,
+          "top": 474,
+          "bottom": 531
+        },
+        {
+          "label": "WinProFX",
+          "inFirstViewport": true,
+          "top": 575,
+          "bottom": 644
+        },
+        {
+          "label": "Pipstone",
+          "inFirstViewport": true,
+          "top": 644,
+          "bottom": 713
+        }
+      ],
+      "pageHeight": 5117,
+      "h1Count": 1,
+      "allSixVisible": true,
+      "errors": []
+    },
+    {
+      "w": 1366,
+      "h": 768,
+      "overflow": 0,
+      "cards": [
+        {
+          "label": "Join Cartel FX on Telegram",
+          "inFirstViewport": true,
+          "top": 210,
+          "bottom": 269
+        },
+        {
+          "label": "Follow on Instagram",
+          "inFirstViewport": true,
+          "top": 277,
+          "bottom": 334
+        },
+        {
+          "label": "Basic Mentorship",
+          "inFirstViewport": true,
+          "top": 342,
+          "bottom": 400
+        },
+        {
+          "label": "1-on-1 Mentorship",
+          "inFirstViewport": true,
+          "top": 408,
+          "bottom": 465
+        },
+        {
+          "label": "WinProFX",
+          "inFirstViewport": true,
+          "top": 509,
+          "bottom": 578
+        },
+        {
+          "label": "Pipstone",
+          "inFirstViewport": true,
+          "top": 578,
+          "bottom": 647
+        }
+      ],
+      "pageHeight": 4981,
+      "h1Count": 1,
+      "allSixVisible": true,
+      "errors": []
+    },
+    {
+      "w": 430,
+      "h": 932,
+      "overflow": 0,
+      "cards": [
+        {
+          "label": "Join Cartel FX on Telegram",
+          "inFirstViewport": true,
+          "top": 256,
+          "bottom": 314
+        },
+        {
+          "label": "Follow on Instagram",
+          "inFirstViewport": true,
+          "top": 322,
+          "bottom": 379
+        },
+        {
+          "label": "Basic Mentorship",
+          "inFirstViewport": true,
+          "top": 387,
+          "bottom": 443
+        },
+        {
+          "label": "1-on-1 Mentorship",
+          "inFirstViewport": true,
+          "top": 451,
+          "bottom": 508
+        },
+        {
+          "label": "WinProFX",
+          "inFirstViewport": true,
+          "top": 551,
+          "bottom": 651
+        },
+        {
+          "label": "Pipstone",
+          "inFirstViewport": true,
+          "top": 551,
+          "bottom": 651
+        }
+      ],
+      "pageHeight": 6079,
+      "h1Count": 1,
+      "allSixVisible": true,
+      "errors": []
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "overflow": 0,
+      "cards": [
+        {
+          "label": "Join Cartel FX on Telegram",
+          "inFirstViewport": true,
+          "top": 245,
+          "bottom": 320
+        },
+        {
+          "label": "Follow on Instagram",
+          "inFirstViewport": true,
+          "top": 328,
+          "bottom": 381
+        },
+        {
+          "label": "Basic Mentorship",
+          "inFirstViewport": true,
+          "top": 389,
+          "bottom": 442
+        },
+        {
+          "label": "1-on-1 Mentorship",
+          "inFirstViewport": true,
+          "top": 450,
+          "bottom": 503
+        },
+        {
+          "label": "WinProFX",
+          "inFirstViewport": true,
+          "top": 546,
+          "bottom": 642
+        },
+        {
+          "label": "Pipstone",
+          "inFirstViewport": true,
+          "top": 546,
+          "bottom": 642
+        }
+      ],
+      "pageHeight": 6130,
+      "h1Count": 1,
+      "allSixVisible": true,
+      "errors": []
+    },
+    {
+      "w": 360,
+      "h": 800,
+      "overflow": 0,
+      "cards": [
+        {
+          "label": "Join Cartel FX on Telegram",
+          "inFirstViewport": true,
+          "top": 245,
+          "bottom": 301
+        },
+        {
+          "label": "Follow on Instagram",
+          "inFirstViewport": true,
+          "top": 309,
+          "bottom": 362
+        },
+        {
+          "label": "Basic Mentorship",
+          "inFirstViewport": true,
+          "top": 370,
+          "bottom": 422
+        },
+        {
+          "label": "1-on-1 Mentorship",
+          "inFirstViewport": true,
+          "top": 430,
+          "bottom": 483
+        },
+        {
+          "label": "WinProFX",
+          "inFirstViewport": true,
+          "top": 527,
+          "bottom": 622
+        },
+        {
+          "label": "Pipstone",
+          "inFirstViewport": true,
+          "top": 527,
+          "bottom": 622
+        }
+      ],
+      "pageHeight": 6158,
+      "h1Count": 1,
+      "allSixVisible": true,
+      "errors": []
+    }
+  ],
+  "interactions": {
+    "Basic Mentorship anchor": {
+      "hash": "#mentorship-basic",
+      "scrollY": 1972
+    },
+    "1-on-1 Mentorship anchor": {
+      "hash": "#mentorship-1on1",
+      "scrollY": 1972
+    },
+    "faq": {
+      "open": {
+        "expanded": "true",
+        "maxHeight": "47px"
+      },
+      "closed": {
+        "expanded": "false"
+      }
+    },
+    "copyCoupon": {
+      "code": "YASHBOGO",
+      "toast": "Coupon code copied",
+      "shown": true
+    },
+    "consoleErrors": [],
+    "instagramHandle": "Updates, education & community",
+    "legalPlaceholderRemoved": true
+  },
+  "linkClicks": {
+    "telegram": {
+      "configuredHref": "https://t.me/REPLACE_ME",
+      "requestEmitted": "https://t.me/REPLACE_ME",
+      "opensNewTab": true,
+      "rel": "noopener noreferrer"
+    },
+    "instagram": {
+      "configuredHref": "https://instagram.com/REPLACE_ME",
+      "requestEmitted": "https://instagram.com/REPLACE_ME",
+      "opensNewTab": true,
+      "rel": "noopener noreferrer"
+    },
+    "winprofx": {
+      "configuredHref": "https://REPLACE_WINPROFX_AFFILIATE_LINK",
+      "requestEmitted": null,
+      "opensNewTab": true,
+      "rel": "noopener noreferrer"
+    },
+    "pipstone": {
+      "configuredHref": "https://REPLACE_PIPSTONE_AFFILIATE_LINK",
+      "requestEmitted": null,
+      "opensNewTab": true,
+      "rel": "noopener noreferrer"
+    },
+    "enrollBasic": {
+      "configuredHref": "https://wa.me/91XXXXXXXXXX?text=Hi%20Yash%2C%20I%20want%20to%20enroll%20in%20Basic%20Mentorship",
+      "requestEmitted": "https://wa.me/91XXXXXXXXXX?text=Hi%20Yash%2C%20I%20want%20to%20enroll%20in%20Basic%20Mentorship",
+      "opensNewTab": true,
+      "rel": "noopener noreferrer"
+    },
+    "enroll1on1": {
+      "configuredHref": "https://wa.me/91XXXXXXXXXX?text=Hi%20Yash%2C%20I%20want%20to%201-on-1%20Mentorship",
+      "requestEmitted": "https://wa.me/91XXXXXXXXXX?text=Hi%20Yash%2C%20I%20want%20to%201-on-1%20Mentorship",
+      "opensNewTab": true,
+      "rel": "noopener noreferrer"
+    }
+  },
+  "images": [
+    {
+      "src": "assets/yash-portrait.jpg",
+      "loaded": true,
+      "w": 960,
+      "h": 1200,
+      "loading": "auto"
+    },
+    {
+      "src": "assets/winprofx.png",
+      "loaded": true,
+      "w": 320,
+      "h": 96,
+      "loading": "lazy"
+    },
+    {
+      "src": "assets/pipstone.png",
+      "loaded": true,
+      "w": 320,
+      "h": 96,
+      "loading": "lazy"
+    }
+  ],
+  "performance": {
+    "domContentLoadedMs": 374,
+    "loadMs": 521,
+    "resourceCount": 1,
+    "resources": [
+      {
+        "name": "css2?family=Cinzel:wght@500;600&family=Inter:wght@400;500;600&display=swap",
+        "duration": 154,
+        "size": 1081
+      }
+    ]
+  }
+}

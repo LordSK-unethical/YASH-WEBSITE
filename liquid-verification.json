@@ -1,0 +1,91 @@
+{
+  "default": {
+    "renderer": "webgl",
+    "influence": 0,
+    "cardBorder": "rgba(255, 255, 255, 0.38)",
+    "title": "rgb(255, 255, 255)",
+    "eyebrow": "rgb(208, 208, 208)",
+    "badge": "rgb(208, 208, 208)",
+    "canvasPointerEvents": "none",
+    "canvasZ": "0",
+    "headerZ": "1"
+  },
+  "pointerBackground": {
+    "influence": 0.8168760861608793,
+    "x": 0.16228934123893288,
+    "y": 0.3956013315682114
+  },
+  "cardHover": {
+    "influence": 0.9856496446814123,
+    "cardBorder": "rgb(212, 175, 55)",
+    "title": "rgb(232, 211, 160)",
+    "icon": "rgb(232, 211, 160)",
+    "badge": "rgb(232, 211, 160)",
+    "shadow": "rgba(212, 175, 55, 0.18) 0px 0px 26px 0px"
+  },
+  "mouseExit": {
+    "influence": 0.05085655031401448
+  },
+  "focus": {
+    "onPrimary": true,
+    "focusVisible": true,
+    "outline": "rgb(212, 175, 55)",
+    "border": "rgba(213, 177, 60, 0.957)",
+    "title": "rgb(234, 214, 166)"
+  },
+  "fps": {
+    "framesIn2s": 14,
+    "approxFps": 7,
+    "note": "headless software WebGL; GPU devices render faster"
+  },
+  "hiddenPause": {
+    "framesWhileHidden": 0
+  },
+  "errors": [],
+  "mobile": {
+    "sixVisible": true,
+    "afterTouch": {
+      "influence": 0.318528,
+      "coarse": true,
+      "frames": 4
+    },
+    "afterFade": {
+      "influence": 0.02816357144010495,
+      "frames": 23
+    }
+  },
+  "reducedMotion": {
+    "reduced": true,
+    "influence": 0,
+    "hoverTitle": "rgb(232, 211, 160)",
+    "framesBefore": 1,
+    "framesAfter": 1
+  },
+  "additionalHover": {
+    "plan": {
+      "default": {
+        "borderTopColor": "rgba(255, 255, 255, 0.25)",
+        "boxShadow": "none",
+        "label": "rgb(208, 208, 208)",
+        "title": "rgb(255, 255, 255)"
+      },
+      "hover": {
+        "borderTopColor": "rgba(212, 175, 55, 0.996)",
+        "boxShadow": "rgba(212, 175, 55, 0.1) 0px 0px 23.8891px 0px",
+        "label": "rgb(232, 211, 160)",
+        "title": "rgb(232, 211, 160)"
+      }
+    },
+    "partner": {
+      "default": {
+        "borderBottomColor": "rgba(255, 255, 255, 0.1)",
+        "name": "rgb(255, 255, 255)"
+      },
+      "hover": {
+        "borderBottomColor": "rgba(214, 178, 62, 0.32)",
+        "name": "rgb(235, 216, 170)"
+      }
+    },
+    "errors": []
+  }
+}

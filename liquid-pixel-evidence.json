@@ -1,0 +1,87 @@
+{
+  "goldTest": "R > 45 && R > G*1.10 && G > B*1.10",
+  "backgroundCrop": [
+    20,
+    360,
+    360,
+    690
+  ],
+  "cardCrop": [
+    660,
+    190,
+    1290,
+    690
+  ],
+  "baselineBackground": {
+    "goldPixels": 0,
+    "meanRGB": [
+      16.26,
+      16.26,
+      16.26
+    ]
+  },
+  "pointerBackground": {
+    "goldPixels": 2243,
+    "meanRGB": [
+      29.07,
+      27.03,
+      20.58
+    ]
+  },
+  "beforeExitBackground": {
+    "goldPixels": 12993,
+    "meanRGB": [
+      29.16,
+      27.13,
+      20.74
+    ]
+  },
+  "afterExitBackground": {
+    "goldPixels": 0,
+    "meanRGB": [
+      18.05,
+      17.73,
+      16.69
+    ]
+  },
+  "reducedMotionBackground": {
+    "goldPixels": 0,
+    "meanRGB": [
+      17.86,
+      17.86,
+      17.86
+    ]
+  },
+  "baselineCard": {
+    "goldPixels": 0,
+    "meanRGB": [
+      9.01,
+      9.01,
+      9.01
+    ]
+  },
+  "hoverCard": {
+    "goldPixels": 12871,
+    "meanRGB": [
+      17.19,
+      15.62,
+      10.75
+    ]
+  },
+  "mobileTouchFull": {
+    "goldPixels": 7381,
+    "meanRGB": [
+      16.89,
+      15.79,
+      12.3
+    ]
+  },
+  "displacementDiff": {
+    "meanRGB": [
+      12.85,
+      10.84,
+      4.61
+    ],
+    "pixelsChangedOver8": 63996
+  }
+}
