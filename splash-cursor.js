@@ -32,6 +32,7 @@
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var coarse = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  if (coarse) return; /* splash cursor is desktop-only */
 
   var QUALITY = {
     low: { sim: 64, dye: 512, iterations: 10 },
