@@ -644,6 +644,7 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
     };
     if (state.coarse) state.quality = 0.5;
     window.__bubbleDebug = state;
+    if (state.coarse) { canvas.style.display = 'none'; return; } /* no bubble on mobile */
     const pts = []; for (let i=0;i<N;i++) pts.push({x:1,y:.5,vx:0,vy:0});
     const ballData = new Float32Array(N*3);
     const omega = [13,10.5,8.8,7.4,6.2,5.2,4.4];   /* spring stiffness per droplet: later droplets trail more */
