@@ -642,6 +642,7 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
       start:performance.now(), lastInput:-1e9, px:.5, py:.5, pulse:0, wob:1,
       blur:0, blurT:0, vx:0, vy:0, calm:0, tick:0
     };
+    if (state.coarse) state.quality = 0.5;
     window.__bubbleDebug = state;
     const pts = []; for (let i=0;i<N;i++) pts.push({x:1,y:.5,vx:0,vy:0});
     const ballData = new Float32Array(N*3);
@@ -775,8 +776,8 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
     }
     function resize(){
       if (!gl) return;
-      const dpr = Math.min(window.devicePixelRatio||1, 1.5);
-      const sc = state.quality;
+      const dpr = Math.min(window.devicePixelRatio||1, state.coarse ? 1.0 : 1.5);
+      const sc = state.coarse ? Math.min(state.quality, 0.55) : state.quality;
       const w = Math.max(2,Math.round(innerWidth*dpr*sc)), h = Math.max(2,Math.round(innerHeight*dpr*sc));
       if (canvas.width!==w||canvas.height!==h){ canvas.width=w; canvas.height=h; gl.viewport(0,0,w,h); }
     }
@@ -813,8 +814,8 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
     function step(now,dt){
       const t=(now-state.start)/1000;
       const asp=innerWidth/innerHeight;
-      const idle = (now-state.lastInput)>3500;
-      const tgt = idle ? idleTarget(t) : {x:state.px*asp, y:state.py};
+      const idle = (now-state.lastInput)> (state.coarse ? 1800 : 3500);
+      const tgt = (idle && !state.coarse) ? idleTarget(t) : {x:state.px*asp, y:state.py};
       /* damped springs: slight organic overshoot, frame-rate independent */
       const sub = dt>0.026 ? 2 : 1, h = dt/sub;
       for (let s=0;s<sub;s++){
@@ -835,18 +836,23 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
     function frame(now){
       state.raf=0;
       if (!state.visible||state.lost||state.reduced) return;
-      state.raf=requestAnimationFrame(frame);
-      const gap = now-state.prev;
-      /* no time-based throttle (it causes judder); phones just render every 2nd frame */
-      if (state.coarse && (++state.tick%2)) return;
+      const gap = now-state.prev || 16;
       state.prev=now;
       const dt=Math.min(0.05,gap/1000);
       const t=step(now,dt);
-      draw(t);
-      if (state.frames>40){
+      /* phones: render less often to save battery/CPU */
+      const skipDraw = state.coarse && ((++state.tick%3) !== 0);
+      if (!skipDraw) draw(t);
+      if (state.coarse){
+        const idle = (now-state.lastInput)>1800;
+        const settled = Math.abs(state.vx)<0.0015 && Math.abs(state.vy)<0.0015 && Math.abs(state.blurT-state.blur)<0.01 && state.pulse<0.01;
+        if (idle && settled){ if (skipDraw) draw(t); return; } /* paused until next input/scroll */
+      }
+      state.raf=requestAnimationFrame(frame);
+      if (!skipDraw && state.frames>40){
         state.ema += (gap-state.ema)*0.05;
-        if (state.ema>40 && state.quality>0.5){ state.quality*=0.8; state.ema=20; state.frames=0; state.calm=0; resize(); }
-        else if (state.ema<19 && state.quality<1){ if (++state.calm>240){ state.quality=Math.min(1,state.quality*1.12); state.calm=0; state.frames=0; resize(); } }
+        if (state.ema>40 && state.quality>0.45){ state.quality*=0.82; state.ema=20; state.frames=0; state.calm=0; resize(); }
+        else if (state.ema<19 && state.quality<0.55){ if (++state.calm>240){ state.quality=Math.min(0.55,state.quality*1.1); state.calm=0; state.frames=0; resize(); } }
         else state.calm=0;
       }
     }
