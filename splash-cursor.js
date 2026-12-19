@@ -12,6 +12,7 @@
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var coarse = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  if (coarse) return; /* no splash cursor on mobile/touch devices */
 
   /* ---------- Config (tweak here) ---------- */
   var CONFIG = {
