@@ -94,6 +94,7 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
 .link-card:hover .lc-arrow,.link-card:focus-visible .lc-arrow,.plan-card:hover .pc-cta,.plan-card:focus-visible .pc-cta{color:var(--gold-soft)}
 .link-card:hover .lc-arrow,.link-card:focus-visible .lc-arrow{transform:translate(2px,-2px)}
 .link-card[aria-disabled="true"]{opacity:.55;cursor:not-allowed;pointer-events:none}
+.link-card[aria-disabled="true"] .lc-arrow{visibility:hidden}
 .link-card.primary{min-height:64px;background:linear-gradient(135deg,rgba(212,175,55,.16),rgba(255,255,255,.02) 55%),rgba(3,7,9,.5);border-color:rgba(232,211,160,.5)}
 .link-card.primary .lc-icon{background:rgba(212,175,55,.1);border-color:rgba(232,211,160,.42);color:var(--gold-soft)}
 .link-card.primary .lc-title{font-size:1rem;font-weight:600}
@@ -143,7 +144,6 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
 .reveal{opacity:0;transform:translateY(22px);filter:blur(10px);transition:opacity .9s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms),filter .9s var(--ease) var(--d,0ms)}
 .reveal.in{opacity:1;transform:none;filter:blur(0)}
 
-/* Footer */
 /* Nav */
 .site-header{position:sticky;top:0;z-index:50}
 .nav-right{display:flex;align-items:center;gap:16px}
@@ -381,7 +381,7 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
             <span class="lc-body"><span class="lc-title">Follow on Instagram</span><span class="lc-sub" id="ig-handle">Updates, education &amp; community</span></span>
             <span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
           </a>
-          <a class="link-card" data-link="youtube" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1" title="Add a YouTube link in config.js">
+          <a class="link-card" data-link="youtube" href="https://youtube.com/@REPLACE_ME" target="_blank" rel="noopener noreferrer">
             <span class="lc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10.5 9 15.5 12l-5 3z" fill="currentColor" stroke="none"/></svg></span>
             <span class="lc-body"><span class="lc-title">Cartel FX on YouTube</span><span class="lc-sub">Videos &amp; updates</span></span>
             <span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
@@ -585,14 +585,20 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
   const ytCard = document.querySelector('[data-link="youtube"]');
   if (ytCard) {
     const ytUrl = cfg.links && cfg.links.youtube;
-    if (ytUrl) {
+    const missing = !ytUrl || /REPLACE|XXXX|PLACEHOLDER|EXAMPLE/i.test(ytUrl);
+    if (missing) {
+      ytCard.setAttribute('aria-disabled', 'true');
+      ytCard.setAttribute('tabindex', '-1');
+      ytCard.setAttribute('href', '#');
+      ytCard.removeAttribute('target');
+      ytCard.title = 'YouTube link coming soon';
+      const sub = ytCard.querySelector('.lc-sub');
+      if (sub) sub.textContent = 'Coming soon';
+    } else {
+      ytCard.setAttribute('href', ytUrl);
       ytCard.removeAttribute('aria-disabled');
       ytCard.removeAttribute('tabindex');
       ytCard.removeAttribute('title');
-    } else {
-      ytCard.setAttribute('aria-disabled', 'true');
-      ytCard.setAttribute('tabindex', '-1');
-      ytCard.addEventListener('click', e => e.preventDefault());
     }
   }
   const fmt = (n) => { try { return new Intl.NumberFormat((cfg.pricing&&cfg.pricing.locale)||'en-IN',{style:'currency',currency:(cfg.pricing&&cfg.pricing.currency)||'INR',maximumFractionDigits:0}).format(n); } catch(e){ return '₹' + Number(n).toLocaleString('en-IN'); } };

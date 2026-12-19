@@ -1,12 +1,13 @@
 window.CONFIG = {
   brand: { name: "Yash Sonar", community: "Cartel FX", tagline: "Trade with discipline. Grow with the Cartel." },
   links: {
-    telegram: "https://t.me/REPLACE_ME",
-    instagram: "https://instagram.com/REPLACE_ME",
-    winprofx: "https://REPLACE_WINPROFX_AFFILIATE_LINK",
-    pipstone: "https://REPLACE_PIPSTONE_AFFILIATE_LINK",
-    enrollBasic: "https://wa.me/91XXXXXXXXXX?text=Hi%20Yash%2C%20I%20want%20to%20enroll%20in%20Basic%20Mentorship",
-    enroll1on1: "https://wa.me/91XXXXXXXXXX?text=Hi%20Yash%2C%20I%20want%20to%201-on-1%20Mentorship"
+    telegram: "https://t.me/CartelfxOFFICIAL",
+    instagram: "https://www.instagram.com/cartelfxofficial_",
+    winprofx: "https://yashsonar5.winprofxpartner.com",
+    pipstone: "https://pipstonecapital.com/",
+    enrollBasic: "https://wa.me/919307382915?text=Hi%20Yash%2C%20I%20want%20to%20enroll%20in%20Basic%20Mentorship",
+    enroll1on1: "https://wa.me/919307382915?text=Hi%20Yash%2C%20I%20want%20to%201-on-1%20Mentorship",
+    youtube: "https://www.youtube.com/@CartelFX05"
   },
   coupon: { code: "YASHBOGO", note: "Use at checkout on Pipstone" },
   pricing: { basic: 20000, oneOnOne: 60000, currency: "INR", locale: "en-IN" },
