@@ -257,6 +257,19 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(10px);background:#0A0A0A;color:var(--text);border:1px solid var(--line);padding:10px 16px;border-radius:8px;font-size:.82rem;opacity:0;pointer-events:none;transition:.22s;z-index:500}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+/* Pipstone splash */
+.splash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.93);opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility .3s}
+.splash.show{opacity:1;visibility:visible}
+.splash-inner{width:min(440px,100%);text-align:center}
+.splash-title{font-family:"Cinzel",Georgia,serif;font-size:clamp(1.15rem,3.6vw,1.6rem);line-height:1.5;letter-spacing:.04em;margin-bottom:24px}
+.splash-title .code{display:inline-block;font-size:inherit;padding:2px 10px;margin:0 2px}
+.splash-bar{height:4px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.splash-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-bright));box-shadow:0 0 14px rgba(212,175,55,.6)}
+.splash-msg{margin-top:16px;min-height:1.4em;font-size:.85rem;color:var(--gold-soft);opacity:0;transition:opacity .3s}
+.splash-msg.ok{opacity:1}
+.splash-skip{margin-top:26px;font-size:.78rem;color:var(--muted);border-bottom:1px solid transparent}
+.splash-skip:hover,.splash-skip:focus-visible{color:var(--gold-soft);border-bottom-color:var(--gold)}
+
 /* Short laptops */
 @media(min-width:901px) and (max-height:760px){
   .nav{min-height:52px}
@@ -572,6 +585,14 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
     <p class="footer-bottom">© <span id="year"></span> Cartel FX · Yash Sonar. All rights reserved.</p>
   </div>
 </footer>
+<div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title" aria-hidden="true">
+  <div class="splash-inner">
+    <p class="splash-title" id="splash-title">Use Code <span class="code">YASHBOGO</span> to get a Discount</p>
+    <div class="splash-bar" id="splash-bar" role="progressbar" aria-label="Redirecting to Pipstone" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="splash-fill"></span></div>
+    <p class="splash-msg" id="splash-msg" role="status" aria-live="polite"></p>
+    <button class="splash-skip" id="splash-cancel" type="button">Cancel</button>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <script src="config.js"></script>
 <script>
@@ -633,6 +654,65 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
     const q = item.querySelector('.faq-q'); const a = item.querySelector('.faq-a'); if (!q || !a) return;
     q.addEventListener('click', () => { const open = q.getAttribute('aria-expanded') === 'true'; q.setAttribute('aria-expanded', String(!open)); item.classList.toggle('open', !open); a.style.maxHeight = open ? '0px' : a.scrollHeight + 'px'; });
   });
+
+  /* Pipstone splash: copies the code, shows a 4s progress bar, then continues to the partner link */
+  (function(){
+    const splash = document.getElementById('splash');
+    const fill = document.getElementById('splash-fill');
+    const bar = document.getElementById('splash-bar');
+    const msg = document.getElementById('splash-msg');
+    const cancel = document.getElementById('splash-cancel');
+    if (!splash || !fill || !msg) return;
+    const DURATION = 4000;
+    let raf = 0, lastFocus = null, running = false;
+
+    async function copyCode(){
+      try { await navigator.clipboard.writeText(code); return true; }
+      catch(e){
+        try {
+          const ta = document.createElement('textarea'); ta.value = code; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+        } catch(err){ return false; }
+      }
+    }
+    function close(){
+      running = false; cancelAnimationFrame(raf);
+      splash.classList.remove('show'); splash.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      fill.style.width = '0%'; msg.classList.remove('ok');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function open(a){
+      if (running) return;
+      running = true; lastFocus = a;
+      const url = a.getAttribute('href');
+      const usable = url && url !== '#' && !/REPLACE|XXXX|PLACEHOLDER|EXAMPLE/i.test(url);
+      splash.classList.add('show'); splash.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      msg.classList.remove('ok'); msg.textContent = '';
+      copyCode().then(ok => {
+        if (!running) return;
+        msg.textContent = ok ? 'Promo code auto copied' : 'Copy this code: ' + code;
+        msg.classList.add('ok');
+      });
+      cancel.focus();
+      const start = performance.now();
+      (function tick(now){
+        if (!running) return;
+        const p = Math.min(1, (now - start) / DURATION);
+        fill.style.width = (p * 100) + '%';
+        bar.setAttribute('aria-valuenow', String(Math.round(p * 100)));
+        if (p < 1) { raf = requestAnimationFrame(tick); return; }
+        if (usable) window.location.assign(url); else close();
+      })(start);
+    }
+    document.querySelectorAll('[data-link="pipstone"]').forEach(a => {
+      a.addEventListener('click', e => { e.preventDefault(); open(a); });
+    });
+    cancel.addEventListener('click', close);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && running) close(); });
+    window.addEventListener('pageshow', e => { if (e.persisted) close(); });
+  })();
 
   /* Blur-in scroll reveals. Classes are added here and removed when done,
      so nothing stays hidden without JS and no filter layers are left behind. */
