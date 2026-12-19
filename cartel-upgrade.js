@@ -71,6 +71,24 @@
 .pc-price{font-size:1.02rem}
 .pc-cta{font-size:.68rem}
 }
+
+/* Phones & tablets: lighter rendering. No blur filters, no black-on-black shadows, no endless motion. */
+@media(max-width:900px){.hero,.section{isolation:auto;overflow:visible}}
+@media(hover:none),(pointer:coarse),(max-width:900px){
+@keyframes rise{from{opacity:0}to{opacity:1}}
+.hero-id,.hub-label,.link-list>*{animation-duration:.35s}
+.hub-label,.link-list>*:nth-child(n){animation-delay:0s}
+.reveal{filter:none;transform:translateY(12px);transition:opacity .35s var(--ease) var(--d,0ms),transform .35s var(--ease) var(--d,0ms)}
+.reveal.in{filter:none}
+.hero-id,.link-hub{text-shadow:none}
+.name{filter:none}
+.link-card,.plan-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:color .2s var(--ease),border-color .2s var(--ease),transform .25s var(--ease)}
+.plan{box-shadow:inset 0 1px 0 rgba(255,255,255,.07);transition:border-color .2s var(--ease),transform .25s var(--ease)}
+.portrait-wrap{animation:none}
+.portrait-wrap img{box-shadow:none}
+.dial{animation:none}
+.candles .trend{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
+}
 `;
   st.textContent = css + EXTRA;
 
@@ -106,7 +124,10 @@
       '<path d="M0 60H600M0 120H600M0 180H600M0 240H600" stroke-dasharray="2 8" opacity=".3"/>' + body +
       '<path class="trend" pathLength="1" d="' + d + '"/></g></svg>';
   }
+  var placed = false, narrow = window.matchMedia('(max-width:900px)');
   function place() {
+    if (placed || narrow.matches || document.readyState === 'loading') return;
+    placed = true;
     [['#home', candles(3)], ['.portrait-wrap', dial()], ['#about > .container', dial()],
      ['#mentorship > .container', candles(11)], ['#partners > .container', dial()],
      ['#faq > .container', candles(5)], ['#contact > .container', dial()]
@@ -115,5 +136,7 @@
       if (el) el.insertAdjacentHTML('afterbegin', a[1]);
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
+  document.addEventListener('DOMContentLoaded', place);
+  place();
+  if (narrow.addEventListener) narrow.addEventListener('change', place);
 })();
