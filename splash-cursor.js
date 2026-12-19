@@ -12,20 +12,43 @@
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var coarse = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
-  if (coarse) return; /* no splash cursor on mobile/touch devices */
 
-  /* ---------- Config (tweak here) ---------- */
+  /* ---------- Settings (same names as the reactbits panel; tweak here) ---------- */
+  var SETTINGS = {
+    preset: 'Classic',
+    quality: 'high',     // 'low' | 'medium' | 'high'
+    color: '#EAB308',    // single colour
+    rainbow: false,      // true = cycle through hues instead of the single colour
+    colorSpeed: 4,       // only used when rainbow is on
+    intensity: 1,     // brightness of the splash
+    size: 0.02,           // splat radius
+    force: 0,            // extra push on top of the base force (0 = base)
+    swirl: 0,           // vorticity / curl
+    trail: 0.0002,          // 0 = very short trail, 1 = long trail
+    momentum: 5,         // how long the flow keeps moving
+    shading: true,       // light/shadow on the fluid surface
+    glow: 1,          // soft halo around the fluid
+    clickSplat: true,    // burst on click / tap
+    intro: false,        // (no intro animation in this build)
+    contained: false     // false = covers the whole page
+  };
+
+  var Q = { low: [64, 512, 10], medium: [96, 768, 16], high: [128, 1024, 20] }[SETTINGS.quality] || [128, 1024, 20];
+
+  /* ---------- Derived simulation config ---------- */
   var CONFIG = {
-    SIM_RESOLUTION: coarse ? 80 : 128,
-    DYE_RESOLUTION: coarse ? 512 : 1024,
-    DENSITY_DISSIPATION: 3.2,   // higher = trails fade faster
-    VELOCITY_DISSIPATION: 2.0,
+    SIM_RESOLUTION: coarse ? Math.min(Q[0], 80) : Q[0],
+    DYE_RESOLUTION: coarse ? Math.min(Q[1], 512) : Q[1],
+    DENSITY_DISSIPATION: 1 + (1 - SETTINGS.trail) * 4,      // trail 0.2 -> 4.2
+    VELOCITY_DISSIPATION: Math.max(0.2, 4 - SETTINGS.momentum * 0.6), // momentum 5 -> 1.0
     PRESSURE: 0.1,
-    PRESSURE_ITERATIONS: coarse ? 12 : 20,
-    CURL: 3,                    // swirl amount
-    SPLAT_RADIUS: 0.2,
-    SPLAT_FORCE: 6000,
-    COLOR_SCALE: 0.16,          // overall brightness of the splash
+    PRESSURE_ITERATIONS: coarse ? Math.min(Q[2], 12) : Q[2],
+    CURL: SETTINGS.swirl,
+    SPLAT_RADIUS: SETTINGS.size,
+    SPLAT_FORCE: 6000 * (1 + SETTINGS.force / 10),
+    COLOR_SCALE: 0.3 * SETTINGS.intensity,
+    SHADING: SETTINGS.shading ? 1 : 0,
+    GLOW: SETTINGS.glow,
     IDLE_STOP_MS: 5000          // stop rendering this long after the last input
   };
 
@@ -143,10 +166,11 @@
   }
   Program.prototype.bind = function () { gl.useProgram(this.program); };
 
-  var HEAD = 'precision mediump float;precision mediump sampler2D;varying highp vec2 vUv;varying highp vec2 vL;varying highp vec2 vR;varying highp vec2 vT;varying highp vec2 vB;';
+  /* highp where available: uniforms shared with the vertex shader (texelSize) must match its precision or the program fails to link */
+  var HEAD = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\nprecision highp sampler2D;\n#else\nprecision mediump float;\nprecision mediump sampler2D;\n#endif\nvarying highp vec2 vUv;varying highp vec2 vL;varying highp vec2 vR;varying highp vec2 vT;varying highp vec2 vB;';
 
   var baseVertex = compileShader(gl.VERTEX_SHADER,
-    'precision highp float;attribute vec2 aPosition;varying vec2 vUv;varying vec2 vL;varying vec2 vR;varying vec2 vT;varying vec2 vB;uniform mediump vec2 texelSize;' +
+    'precision highp float;attribute vec2 aPosition;varying vec2 vUv;varying vec2 vL;varying vec2 vR;varying vec2 vT;varying vec2 vB;uniform vec2 texelSize;' +
     'void main(){vUv=aPosition*0.5+0.5;vL=vUv-vec2(texelSize.x,0.0);vR=vUv+vec2(texelSize.x,0.0);vT=vUv+vec2(0.0,texelSize.y);vB=vUv-vec2(0.0,texelSize.y);gl_Position=vec4(aPosition,0.0,1.0);}');
 
   var copyFS = HEAD + 'uniform sampler2D uTexture;void main(){gl_FragColor=texture2D(uTexture,vUv);}';
@@ -154,7 +178,21 @@
   var clearFS = HEAD + 'uniform sampler2D uTexture;uniform float value;void main(){gl_FragColor=value*texture2D(uTexture,vUv);}';
 
   /* Gold on black: premultiplied alpha so the splash composites cleanly over the page */
-  var displayFS = HEAD + 'uniform sampler2D uTexture;void main(){vec3 c=texture2D(uTexture,vUv).rgb;c=clamp(c,0.0,1.0);float a=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c,a);}';
+  var displayFS = HEAD +
+    'uniform sampler2D uTexture;uniform vec2 texelSize;uniform float shading;uniform float glow;' +
+    'void main(){' +
+    'vec3 c=texture2D(uTexture,vUv).rgb;' +
+    'if(shading>0.5){' +
+    'vec3 lc=texture2D(uTexture,vL).rgb;vec3 rc=texture2D(uTexture,vR).rgb;vec3 tc=texture2D(uTexture,vT).rgb;vec3 bc=texture2D(uTexture,vB).rgb;' +
+    'float dx=length(rc)-length(lc);float dy=length(tc)-length(bc);' +
+    'vec3 n=normalize(vec3(dx,dy,length(texelSize)));' +
+    'float diffuse=clamp(dot(n,vec3(0.0,0.0,1.0))+0.7,0.7,1.0);' +
+    'c*=diffuse;}' +
+    'if(glow>0.0){' +
+    'vec3 g=vec3(0.0);vec2 o1=texelSize*6.0;vec2 o2=texelSize*15.0;' +
+    'for(int i=0;i<8;i++){float a=float(i)*0.785398;vec2 d=vec2(cos(a),sin(a));g+=texture2D(uTexture,vUv+d*o1).rgb+texture2D(uTexture,vUv+d*o2).rgb;}' +
+    'g/=16.0;c+=g*glow*2.0;}' +
+    'c=clamp(c,0.0,1.0);float a=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c,a);}';
 
   var splatFS = HEAD +
     'uniform sampler2D uTarget;uniform float aspectRatio;uniform vec3 color;uniform vec2 point;uniform float radius;' +
@@ -213,7 +251,12 @@
   var gradientProgram = new Program(baseVertex, gradientFS);
 
   var all = [copyProgram, clearProgram, displayProgram, splatProgram, advectionProgram, divergenceProgram, curlProgram, vorticityProgram, pressureProgram, gradientProgram];
-  for (var i = 0; i < all.length; i++) { if (!all[i].program) { canvas.remove(); return; } }
+  for (var i = 0; i < all.length; i++) {
+    if (!all[i].program) {
+      if (window.console) console.warn('[splash-cursor] shader program ' + i + ' failed to build; effect disabled');
+      canvas.remove(); return;
+    }
+  }
 
   /* ---------- Fullscreen triangle ---------- */
   var vbo = gl.createBuffer();
@@ -393,6 +436,9 @@
   function render() {
     gl.disable(gl.BLEND);
     displayProgram.bind();
+    gl.uniform2f(displayProgram.uniforms.texelSize, dye.texelSizeX, dye.texelSizeY);
+    gl.uniform1f(displayProgram.uniforms.shading, CONFIG.SHADING);
+    gl.uniform1f(displayProgram.uniforms.glow, CONFIG.GLOW);
     gl.uniform1i(displayProgram.uniforms.uTexture, dye.read.attach(0));
     blit(null);
   }
@@ -435,10 +481,21 @@
     return { r: r, g: g, b: b };
   }
 
+  function hexToRgb(hex) {
+    var m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex) || [0, 'ea', 'b3', '08'];
+    return { r: parseInt(m[1], 16) / 255, g: parseInt(m[2], 16) / 255, b: parseInt(m[3], 16) / 255 };
+  }
+  var BASE_COLOR = hexToRgb(SETTINGS.color);
+
+  /* Single colour from the settings; with rainbow on, hue cycles at colorSpeed */
   function goldColor() {
-    var h = 0.095 + Math.random() * 0.045;      // ~34-50 degrees: amber to gold
-    var s = 0.35 + Math.random() * 0.6;         // champagne to rich gold
-    var c = hsvToRgb(h, s, 1);
+    var c;
+    if (SETTINGS.rainbow) {
+      var h = ((performance.now() / 1000) * SETTINGS.colorSpeed * 0.1) % 1;
+      c = hsvToRgb(h, 1, 1);
+    } else {
+      c = { r: BASE_COLOR.r, g: BASE_COLOR.g, b: BASE_COLOR.b };
+    }
     c.r *= CONFIG.COLOR_SCALE; c.g *= CONFIG.COLOR_SCALE; c.b *= CONFIG.COLOR_SCALE;
     return c;
   }
@@ -463,6 +520,7 @@
   }
 
   function clickSplat(cx, cy) {
+    if (!SETTINGS.clickSplat) return;
     var c = goldColor();
     c.r *= 8; c.g *= 8; c.b *= 8;
     splat(cx / window.innerWidth, 1 - cy / window.innerHeight, 10 * (Math.random() - 0.5), 30 * (Math.random() - 0.5), c);
