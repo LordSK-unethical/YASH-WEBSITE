@@ -864,6 +864,7 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
       if (gl) draw(3);
     }
     function onPointer(e,down){
+      if (state.coarse) return; /* no mouse follower on mobile */
       const now=performance.now();
       state.px=Math.min(1,Math.max(0,e.clientX/innerWidth));
       state.py=1-Math.min(1,Math.max(0,e.clientY/innerHeight));
