@@ -313,6 +313,11 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
 @media(hover:none),(pointer:coarse){
   .site-header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(0,0,0,.74)}
   .link-card,.plan-card{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015)),rgba(3,7,9,.68)}
+  .reveal{filter:blur(6px);transition:opacity .45s var(--ease) var(--d,0ms),transform .45s var(--ease) var(--d,0ms),filter .45s var(--ease) var(--d,0ms)}
+  .hero-id{animation-duration:.55s}
+  .hub-label{animation-duration:.45s}
+  .link-list>*{animation-duration:.5s}
+  @keyframes rise{from{opacity:0;transform:translateY(12px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none !important;animation:none !important}}
 </style>
@@ -605,12 +610,13 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
   /* Blur-in scroll reveals. Classes are added here and removed when done,
      so nothing stays hidden without JS and no filter layers are left behind. */
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const mobileReveal = window.matchMedia('(hover: none),(pointer: coarse)').matches;
     const sel = '.section .sec-eyebrow, .section .h2, .section .lead, .about-points, .community-block, .plan, .step, .partner-row, .faq-item, .note, .disclosure, #contact .text-link';
     const items = [...document.querySelectorAll(sel)].filter(el => el.classList.contains('community-block') || !el.parentElement.closest('.community-block'));
     const counts = new Map();
     items.forEach(el => {
       const g = el.parentElement; const n = counts.get(g) || 0; counts.set(g, n + 1);
-      el.style.setProperty('--d', Math.min(n, 5) * 90 + 'ms');
+      el.style.setProperty('--d', Math.min(n, 5) * (mobileReveal ? 35 : 90) + 'ms');
       el.classList.add('reveal');
     });
     const io = new IntersectionObserver(entries => {
