@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -69,8 +69,8 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
 .id-copy{padding:6px 0;min-width:0}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.64rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:14px}
 .eyebrow::before{content:"";width:22px;height:1px;background:var(--gold);flex-shrink:0}
-.name{font-family:"Cinzel",Georgia,serif;font-size:clamp(1.9rem,3.6vw,3.4rem);line-height:1.04;letter-spacing:-.01em;font-weight:600;margin-bottom:10px;color:transparent;background:linear-gradient(180deg,#FFFFFF 35%,#E8D3A0 100%);-webkit-background-clip:text;background-clip:text;text-shadow:none;filter:drop-shadow(0 2px 14px rgba(0,0,0,.85))}
-.identity{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text2);margin-bottom:14px}
+.name{font-family:"Inter",system-ui,-apple-system,sans-serif;font-size:clamp(1.9rem,3.6vw,3.4rem);line-height:1.04;letter-spacing:-.01em;font-weight:600;margin-bottom:10px;color:transparent;background:linear-gradient(180deg,#FFFFFF 35%,#E8D3A0 100%);-webkit-background-clip:text;background-clip:text;text-shadow:none;filter:drop-shadow(0 2px 14px rgba(0,0,0,.85))}
+.identity{font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text2);margin-bottom:14px}
 .positioning{font-size:.92rem;line-height:1.75;color:#a9b0b7;max-width:34ch}
 .chips{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
 .chips span{font-size:.64rem;letter-spacing:.06em;color:var(--text2);padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
@@ -180,9 +180,12 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
 .about-points{margin-top:24px;display:grid;gap:14px}
 .about-points li{padding-left:18px;position:relative;color:var(--text2);font-size:.92rem}
 .about-points li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:1px;background:var(--gold)}
-.community-block{margin-top:32px;padding-top:28px;border-top:1px solid var(--line-soft)}
+.community-row{margin-top:32px;padding-top:28px;border-top:1px solid var(--line-soft);align-items:stretch}
 .community-block h3{font-size:1.45rem;font-weight:600;margin-bottom:10px;line-height:1.2}
 .community-block .cdesc{color:var(--muted);font-size:.92rem;max-width:56ch;line-height:1.75}
+.community-media{position:relative;min-height:240px;border-radius:12px;overflow:hidden;border:0;box-shadow:none;background:transparent}
+.community-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.72) brightness(.9) contrast(1.02)}
+@media(max-width:860px){.community-media{min-height:0;max-width:420px;aspect-ratio:3/2}}
 .community-list{margin-top:20px;display:grid;gap:16px}
 .community-list li{display:grid;grid-template-columns:26px 1fr;gap:10px}
 .cnum{font-size:.72rem;color:var(--gold-soft);padding-top:2px}
@@ -201,13 +204,24 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
 .plan.featured .plan-label{color:var(--gold-soft)}
 .plan h3{font-size:1.35rem;font-weight:600;margin-bottom:8px;line-height:1.2}
 .plan:hover h3{color:var(--gold-soft)}
-.plan-desc{font-size:.88rem;color:var(--muted);margin-bottom:20px;max-width:32ch;line-height:1.7}
+.plan-desc{font-size:.88rem;color:var(--muted);margin-bottom:20px;max-width:46ch;line-height:1.75}
 .price{display:flex;align-items:baseline;gap:8px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line-soft)}
 .price-amt{font-size:1.8rem;font-weight:600;letter-spacing:-.02em}
 .price-note{font-size:.78rem;color:var(--muted)}
-.plan-list{display:grid;gap:10px;margin-bottom:22px}
-.plan-list li{padding-left:18px;position:relative;font-size:.86rem;color:var(--text2)}
+.plan h4{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text);margin:18px 0 10px}
+.plan-subhead{font-size:.84rem;font-weight:600;color:var(--text2);margin:14px 0 8px}
+.plan p{font-size:.86rem;color:var(--text2);line-height:1.75;margin-bottom:12px}
+.plan p strong{color:var(--text);font-weight:600}
+.plan-list{display:grid;gap:10px;margin-bottom:16px}
+.plan-list li{padding-left:18px;position:relative;font-size:.86rem;color:var(--text2);line-height:1.65}
 .plan-list li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:1px;background:var(--gold)}
+.plan-toggle{display:inline-flex;align-items:center;gap:8px;margin:2px 0 0;font-size:.78rem;font-weight:600;color:var(--gold-soft);min-height:36px;padding:0}
+.plan-toggle:hover,.plan-toggle:focus-visible{color:var(--text)}
+.plan-toggle svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.6;fill:none;transition:transform .22s ease;flex-shrink:0}
+.plan-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.plan-more{max-height:0;overflow:hidden;transition:max-height .28s ease}
+.plan-more-inner{padding-top:14px}
+.plan .btn{width:100%;margin-top:18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-size:.88rem;font-weight:600;border:1px solid rgba(255,255,255,.4);color:var(--text);background:rgba(0,0,0,.5)}
 .btn:hover,.btn:focus-visible{color:var(--gold-soft);border-color:var(--gold);box-shadow:0 0 20px rgba(212,175,55,.14)}
 .plan .btn{width:100%}
@@ -337,14 +351,15 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none !important;animation:none !important}}
 </style>
+<link rel="stylesheet" href="theme-toggle.css">
+<script src="theme-toggle.js"></script>
 </head>
 <body>
-<canvas id="bubble-canvas" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 <script src="cartel-upgrade.js"></script>
 <header class="site-header">
   <div class="container nav">
-    <a class="brand" href="#home" aria-label="Cartel FX home"><span class="brand-mark"><img src="assets/cartelfx-yt-logo.jpg" alt="" width="176" height="176" decoding="async"></span><span>CARTEL FX</span></a>
+    <a class="brand" href="#home" aria-label="Cartel FX home"><span class="brand-mark"><img src="logo.jpeg" alt="" width="2505" height="2505" decoding="async"></span><span>CARTEL FX</span></a>
     <div class="nav-right">
       <nav class="nav-links" aria-label="Primary">
         <a href="#about">About</a>
@@ -353,6 +368,10 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
         <a href="#faq">FAQ</a>
       </nav>
       <a class="nav-pill" data-link="telegram" href="https://t.me/REPLACE_ME" target="_blank" rel="noopener noreferrer">Join Telegram <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to light theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+      </button>
       <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false"><span></span></button>
     </div>
   </div>
@@ -367,16 +386,16 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
       <div class="hero-id">
         <div class="portrait-wrap">
           <picture>
-            <source srcset="assets/yash-portrait.webp" type="image/webp">
-            <img src="assets/yash-portrait.jpg" alt="Yash Sonar, founder of Cartel FX" width="960" height="1200" fetchpriority="high" decoding="async">
+            <source srcset="assets/yash-portrait-new.webp" type="image/webp">
+            <img src="assets/yash-portrait-new.png" alt="Yash Sonar, founder of Cartel FX" width="1254" height="1254" fetchpriority="high" decoding="async">
           </picture>
         </div>
         <div class="id-copy">
-          <p class="eyebrow">Trader · Mentor</p>
+          <p class="eyebrow">Trader Â· Mentor</p>
           <h1 class="name">Yash Sonar</h1>
           <p class="identity">Founder, Cartel FX</p>
           <p class="positioning">Forex trader building a disciplined community around structure, risk management, and real education.</p>
-          <div class="chips" aria-label="Highlights"><span>Cartel FX Community</span><span>Mentorship</span><span>Trusted partners</span></div>
+
         </div>
       </div>
 
@@ -385,7 +404,7 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
         <div class="link-list">
           <a class="link-card primary" data-link="telegram" href="https://t.me/REPLACE_ME" target="_blank" rel="noopener noreferrer">
             <span class="lc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 5 3 12l7 2 2 6 3-4 4 3z"/></svg></span>
-            <span class="lc-body"><span class="lc-title">Join Cartel FX on Telegram</span><span class="lc-sub">Free community · market analysis &amp; education</span></span>
+            <span class="lc-body"><span class="lc-title">Join Cartel FX on Telegram</span><span class="lc-sub">Free community Â· market analysis &amp; education</span></span>
             <span class="badge">Primary</span>
             <span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
           </a>
@@ -400,17 +419,17 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
             <span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
           </a>
           <div class="plan-pair">
-            <a class="plan-card" data-link="enrollBasic" href="https://wa.me/91XXXXXXXXXX?text=Hi%20Yash%2C%20I%20want%20to%20enroll%20in%20Basic%20Mentorship" target="_blank" rel="noopener noreferrer" aria-label="Enroll in Basic Mentorship">
+            <a class="plan-card" data-link="enrollBasic" href="https://wa.me/917972024586?text=Hi%20Yash%2C%20I%20want%20to%20enroll%20in%20Basic%20Mentorship" target="_blank" rel="noopener noreferrer" aria-label="Enroll in Basic Mentorship Program">
               <span class="pc-label">Basic</span>
-              <span class="pc-title">Basic Mentorship</span>
-              <span class="pc-sub">Structured group program</span>
-              <span class="pc-foot"><span class="pc-price"><span data-price="basic">₹20,000</span><small>one-time</small></span><span class="pc-cta">Enroll <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></span>
+              <span class="pc-title">Basic Mentorship Program</span>
+              <span class="pc-sub">Price Action foundation &amp; psychology</span>
+              <span class="pc-foot"><span class="pc-price"><span data-price="basic">â‚¹30,000</span><small>one-time</small></span><span class="pc-cta">Enroll <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></span>
             </a>
-            <a class="plan-card featured" data-link="enroll1on1" href="https://wa.me/91XXXXXXXXXX?text=Hi%20Yash%2C%20I%20want%20to%20enroll%20in%201-on-1%20Mentorship" target="_blank" rel="noopener noreferrer" aria-label="Enroll in 1-on-1 Mentorship">
+            <a class="plan-card featured" data-link="enroll1on1" href="https://wa.me/917972024586?text=Hi%20Yash%2C%20I%20want%20to%20enroll%20in%201-on-1%20Mentorship" target="_blank" rel="noopener noreferrer" aria-label="Enroll in One-on-One Personal Mentorship">
               <span class="pc-label">1-on-1</span>
-              <span class="pc-title">1-on-1 Mentorship</span>
-              <span class="pc-sub">Personal guidance &amp; custom plan</span>
-              <span class="pc-foot"><span class="pc-price"><span data-price="oneOnOne">₹60,000</span><small>one-time</small></span><span class="pc-cta">Enroll <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></span>
+              <span class="pc-title">One-on-One Personal Mentorship</span>
+              <span class="pc-sub">Personal guidance &amp; lifetime support</span>
+              <span class="pc-foot"><span class="pc-price"><span data-price="oneOnOne">â‚¹65,000</span><small>one-time</small></span><span class="pc-cta">Enroll <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></span>
             </a>
           </div>
           <div class="partner-group-label" aria-hidden="true">Trading partners</div>
@@ -437,19 +456,29 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
   </section>
 
   <section class="section section-alt" id="about" aria-labelledby="about-title">
-    <div class="container split">
-      <div>
-        <p class="sec-eyebrow">About</p>
-        <h2 class="h2" id="about-title">A structured approach to the markets.</h2>
+    <div class="container">
+      <div class="split">
+        <div>
+          <p class="sec-eyebrow">About</p>
+          <h2 class="h2" id="about-title">A structured approach to the markets.</h2>
+        </div>
+        <div>
+          <p class="lead">Yash Sonar is a forex trader and the founder of Cartel FX. His work is centered on discipline, risk management, and consistency â€” not hype.</p>
+          <ul class="about-points">
+            <li>Process over predictions.</li>
+            <li>Risk management before reward.</li>
+            <li>Education built for independent traders.</li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <p class="lead">Yash Sonar is a forex trader and the founder of Cartel FX. His work is centered on discipline, risk management, and consistency — not hype.</p>
-        <ul class="about-points">
-          <li>Process over predictions.</li>
-          <li>Risk management before reward.</li>
-          <li>Education built for independent traders.</li>
-        </ul>
-        <div class="community-block" id="community">
+      <div class="split community-row" id="community">
+        <div class="community-media">
+          <picture>
+            <source srcset="assets/gold-bars-stack.webp" type="image/webp">
+            <img class="community-art" src="assets/gold-bars-stack.jpg" alt="Stack of gold bars" width="900" height="900" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="community-block">
           <p class="sec-eyebrow">The community</p>
           <h3>Cartel FX on Telegram</h3>
           <p class="cdesc">A focused Telegram community for traders who want clarity, structure, and accountability.</p>
@@ -475,23 +504,88 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
       <div class="mentor-grid">
         <div class="plan" id="mentorship-basic">
           <p class="plan-label">Basic</p>
-          <h3>Basic Mentorship</h3>
-          <p class="plan-desc">A structured group program for building a solid trading foundation.</p>
-          <div class="price"><span class="price-amt" data-price="basic">₹20,000</span><span class="price-note">one-time</span></div>
-          <ul class="plan-list">
-            <li>Structured curriculum</li><li>Group mentorship sessions</li><li>Private community access</li><li>Trade reviews &amp; feedback</li><li>Resource library</li>
-          </ul>
-          <a class="btn" data-link="enrollBasic" href="https://wa.me/91XXXXXXXXXX?text=Hi%20Yash%2C%20I%20want%20to%20enroll%20in%20Basic%20Mentorship" target="_blank" rel="noopener noreferrer">Enroll in Basic Mentorship</a>
+          <h3>Basic Mentorship Program</h3>
+          <div class="price"><span class="price-amt" data-price="basic">â‚¹30,000</span><span class="price-note">Investment</span></div>
+          <p class="plan-desc">Build your trading foundation with structured Price Action learning, market understanding, and trading psychology.</p>
+          <button class="plan-toggle" type="button" aria-expanded="false" aria-controls="basic-details"><span class="plan-toggle-text">More details</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="plan-more" id="basic-details" aria-hidden="true">
+            <div class="plan-more-inner">
+              <h4>Build Your Trading Foundation with Price Action</h4>
+              <p>The Basic Mentorship Program is designed for traders who want to develop a strong understanding of the market through structured Price Action learning.</p>
+              <p>This program focuses on teaching you a practical trading strategy, improving your market understanding, and developing the right trading psychology to approach the markets with discipline and confidence.</p>
+              <h4>Whatâ€™s Included</h4>
+              <ul class="plan-list">
+                <li>Complete Price Action Strategy Training</li>
+                <li>Understanding Market Structure and Price Behaviour</li>
+                <li>Trading Psychology Session</li>
+                <li>2 Months of FREE VIP Community Access</li>
+                <li>Mentorship Support for Strategy-Related Queries and Doubts</li>
+              </ul>
+              <h4>Mentorship Support</h4>
+              <p>You will receive guidance and assistance throughout your learning journey. You can reach out with your doubts and strategy-related questions, and support will be provided accordingly.</p>
+              <p>Please note that this program primarily focuses on strategy education and trading psychology. Personal account management, individual trade guidance, account growth planning, and payout assistance are not included.</p>
+              <p><strong>Who Is This Program For?</strong><br>Traders who want to learn a structured Price Action strategy, improve their market understanding, and build a solid foundation in trading.</p>
+            </div>
+          </div>
+          <a class="btn" data-link="enrollBasic" href="https://wa.me/917972024586?text=Hi%20Yash%2C%20I%20want%20to%20enroll%20in%20Basic%20Mentorship" target="_blank" rel="noopener noreferrer">Enroll in Basic Mentorship</a>
         </div>
         <div class="plan featured" id="mentorship-1on1">
           <p class="plan-label">1-on-1</p>
-          <h3>1-on-1 Mentorship</h3>
-          <p class="plan-desc">Personal guidance, a custom plan, and direct access to Yash.</p>
-          <div class="price"><span class="price-amt" data-price="oneOnOne">₹60,000</span><span class="price-note">one-time</span></div>
-          <ul class="plan-list">
-            <li>Personal one-on-one sessions</li><li>Custom trading plan</li><li>Direct access to Yash</li><li>Priority support</li><li>Detailed trade analysis</li><li>Everything in Basic</li>
-          </ul>
-          <a class="btn" data-link="enroll1on1" href="https://wa.me/91XXXXXXXXXX?text=Hi%20Yash%2C%20I%20want%20to%20enroll%20in%201-on-1%20Mentorship" target="_blank" rel="noopener noreferrer">Enroll in 1-on-1 Mentorship</a>
+          <h3>One-on-One Personal Mentorship</h3>
+          <div class="price"><span class="price-amt" data-price="oneOnOne">â‚¹65,000</span><span class="price-note">Investment</span></div>
+          <p class="plan-desc">Complete personal guidance beyond strategy: execution, live account growth, funded account support, and lifetime access.</p>
+          <button class="plan-toggle" type="button" aria-expanded="false" aria-controls="oneonone-details"><span class="plan-toggle-text">More details</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="plan-more" id="oneonone-details" aria-hidden="true">
+            <div class="plan-more-inner">
+              <h4>More Than Just Trading Education. Complete Personal Guidance.</h4>
+              <p>The One-on-One Personal Mentorship Program is an exclusive and personalised trading development program designed for traders who want to take their trading knowledge, execution, and overall trading journey to the next level.</p>
+              <p>Unlike basic mentorship, this program goes beyond teaching a trading strategy. You will receive direct personal attention from me, along with dedicated support from my team, covering multiple aspects of trading and account development.</p>
+              <h4>Whatâ€™s Included</h4>
+              <p class="plan-subhead">1. Advanced Trading Education</p>
+              <ul class="plan-list">
+                <li>Complete Price Action Strategy Training</li>
+                <li>4 Exclusive Personal ICT Concepts</li>
+                <li>Detailed Market Structure and Price Behaviour</li>
+                <li>Trading Psychology and Discipline</li>
+              </ul>
+              <p class="plan-subhead">2. Personal Trading Guidance</p>
+              <ul class="plan-list">
+                <li>Individual Trade Analysis and Execution Guidance</li>
+                <li>Personal Assistance with Trading-Related Doubts</li>
+                <li>Guidance to Improve Trading Performance</li>
+                <li>Practical Guidance Based on Your Trading Progress</li>
+              </ul>
+              <p class="plan-subhead">3. Live Account Growth Guidance</p>
+              <ul class="plan-list">
+                <li>Guidance on Managing and Growing Your Personal Live Trading Account</li>
+                <li>Risk Management and Capital Management Guidance</li>
+                <li>Lot Size and Trade Management Assistance</li>
+                <li>Guidance on Building Consistency in Trading</li>
+              </ul>
+              <p class="plan-subhead">4. Funded Account &amp; Payout Assistance</p>
+              <ul class="plan-list">
+                <li>Guidance on Funded Account Management</li>
+                <li>Assistance with Payout Withdrawal Procedures</li>
+                <li>Guidance on Following Prop Firm Rules</li>
+                <li>Support with Account-Related Queries</li>
+              </ul>
+              <p class="plan-subhead">5. Lifetime Personal Support</p>
+              <ul class="plan-list">
+                <li>Lifetime VIP Support â€“ FREE</li>
+                <li>Direct Access to Personal Mentorship Support</li>
+                <li>Assistance from Me and My Team</li>
+                <li>Priority Responses to Your Queries</li>
+                <li>Ongoing Guidance Whenever You Need Assistance</li>
+              </ul>
+              <h4>What Makes This Program Different?</h4>
+              <p>This is not a one-time strategy training program. The primary focus is on your overall trading development.</p>
+              <p>You will have the opportunity to contact me whenever you need assistance regarding your trading journey. Whether it is understanding a trade, improving your execution, managing your personal trading account, or seeking guidance with funded account payouts, you will receive personalised assistance.</p>
+              <p>I will personally pay attention to your progress and provide guidance wherever required, with additional support from my team.</p>
+              <p><strong>Who Is This Program For?</strong><br>Traders who want more than just a trading strategy and are looking for personal attention, exclusive ICT knowledge, ongoing guidance, and long-term trading support.</p>
+              <p><strong>Your Trading Journey. My Personal Guidance. Lifetime Support.</strong></p>
+            </div>
+          </div>
+          <a class="btn" data-link="enroll1on1" href="https://wa.me/917972024586?text=Hi%20Yash%2C%20I%20want%20to%20enroll%20in%201-on-1%20Mentorship" target="_blank" rel="noopener noreferrer">Enroll in 1-on-1 Mentorship</a>
         </div>
       </div>
       <div class="steps" aria-label="How it works">
@@ -511,7 +605,7 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
       <div class="partners">
         <div class="partner-row">
           <div class="plogo">
-            <img src="assets/winprofx.png" alt="WinProFX" width="160" height="44" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+            <img src="assets/site-assets/winprofx/files/logo-DMyaJWmi.png" alt="WinProFX" width="192" height="78" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
             <span style="display:none;font-weight:600;letter-spacing:.08em;font-size:.9rem">WINPROFX</span>
           </div>
           <div>
@@ -523,7 +617,7 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
         </div>
         <div class="partner-row">
           <div class="plogo">
-            <img src="assets/pipstone.png" alt="Pipstone" width="160" height="44" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+            <img src="assets/site-assets/pipstone/files/LoAT7G3sHADNMjPxkmyxd5gm7I.webp" alt="Pipstone" width="1001" height="164" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
             <span style="display:none;font-weight:600;letter-spacing:.08em;font-size:.9rem">PIPSTONE</span>
           </div>
           <div>
@@ -582,12 +676,12 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
       </nav>
     </div>
     <p class="legal"><strong>Risk disclaimer:</strong> Trading forex and CFDs involves substantial risk of loss and is not suitable for every investor. Past performance does not guarantee future results. All content is for educational purposes only and is not financial advice. Mentorship is educational and does not guarantee results. Cartel FX and Yash Sonar are not SEBI-registered investment advisors. Please trade responsibly and only with capital you can afford to lose. <strong>Affiliate disclosure:</strong> Some links on this page are partner links. Cartel FX may earn a commission at no additional cost to you.</p>
-    <p class="footer-bottom">© <span id="year"></span> Cartel FX · Yash Sonar. All rights reserved.</p>
+    <p class="footer-bottom">Â© <span id="year"></span> Cartel FX Â· Yash Sonar. All rights reserved.</p>
   </div>
 </footer>
 <div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title" aria-hidden="true">
   <div class="splash-inner">
-    <p class="splash-title" id="splash-title">Use Code <span class="code">YASHBOGO</span> to get a Discount</p>
+    <p class="splash-title" id="splash-title">Use Code <span class="code">YASHBOGO</span><br>To Get Buy 1 Get 1 Free account worth same account size</p>
     <div class="splash-bar" id="splash-bar" role="progressbar" aria-label="Redirecting to Pipstone" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="splash-fill"></span></div>
     <p class="splash-msg" id="splash-msg" role="status" aria-live="polite"></p>
     <button class="splash-skip" id="splash-cancel" type="button">Cancel</button>
@@ -623,7 +717,7 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
       ytCard.removeAttribute('title');
     }
   }
-  const fmt = (n) => { try { return new Intl.NumberFormat((cfg.pricing&&cfg.pricing.locale)||'en-IN',{style:'currency',currency:(cfg.pricing&&cfg.pricing.currency)||'INR',maximumFractionDigits:0}).format(n); } catch(e){ return '₹' + Number(n).toLocaleString('en-IN'); } };
+  const fmt = (n) => { try { return new Intl.NumberFormat((cfg.pricing&&cfg.pricing.locale)||'en-IN',{style:'currency',currency:(cfg.pricing&&cfg.pricing.currency)||'INR',maximumFractionDigits:0}).format(n); } catch(e){ return 'â‚¹' + Number(n).toLocaleString('en-IN'); } };
   if (cfg.pricing) {
     document.querySelectorAll('[data-price="basic"]').forEach(el => el.textContent = fmt(cfg.pricing.basic));
     document.querySelectorAll('[data-price="oneOnOne"]').forEach(el => el.textContent = fmt(cfg.pricing.oneOnOne));
@@ -654,6 +748,18 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
   document.querySelectorAll('.faq-item').forEach(item => {
     const q = item.querySelector('.faq-q'); const a = item.querySelector('.faq-a'); if (!q || !a) return;
     q.addEventListener('click', () => { const open = q.getAttribute('aria-expanded') === 'true'; q.setAttribute('aria-expanded', String(!open)); item.classList.toggle('open', !open); a.style.maxHeight = open ? '0px' : a.scrollHeight + 'px'; });
+  });
+  document.querySelectorAll('.plan-toggle').forEach(btn => {
+    const panel = document.getElementById(btn.getAttribute('aria-controls'));
+    const text = btn.querySelector('.plan-toggle-text');
+    if (!panel) return;
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      panel.setAttribute('aria-hidden', String(open));
+      panel.style.maxHeight = open ? '0px' : panel.scrollHeight + 'px';
+      if (text) text.textContent = open ? 'More details' : 'Hide details';
+    });
   });
 
   /* Pipstone splash: copies the code, shows a 4s progress bar, then continues to the partner link */
@@ -719,7 +825,7 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
      so nothing stays hidden without JS and no filter layers are left behind. */
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     const mobileReveal = window.matchMedia('(hover: none),(pointer: coarse)').matches;
-    const sel = '.section .sec-eyebrow, .section .h2, .section .lead, .about-points, .community-block, .plan, .step, .partner-row, .faq-item, .note, .disclosure, #contact .text-link';
+    const sel = '.section .sec-eyebrow, .section .h2, .section .lead, .about-points, .community-media, .community-block, .plan, .step, .partner-row, .faq-item, .note, .disclosure, #contact .text-link';
     const items = [...document.querySelectorAll(sel)].filter(el => el.classList.contains('community-block') || !el.parentElement.closest('.community-block'));
     const counts = new Map();
     items.forEach(el => {

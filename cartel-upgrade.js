@@ -35,7 +35,7 @@
 .hero,.section{position:relative;isolation:isolate;overflow:hidden}
 .container{position:relative}
 .art{position:absolute;z-index:-1;pointer-events:none;color:var(--gold);height:auto}
-.dial{aspect-ratio:1;animation:spin 240s linear infinite}
+.dial{display:none !important}
 .candles{aspect-ratio:2/1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
 .candles .trend{stroke:var(--gold-bright);stroke-width:1.6}
 @keyframes spin{to{transform:rotate(360deg)}}
