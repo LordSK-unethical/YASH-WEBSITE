@@ -21,7 +21,10 @@
 <meta name="twitter:description" content="Cartel FX Official is the official website of Yash Sonar, forex trader and founder of Cartel FX. Join the Cartel FX community, explore mentorship, and trade with trusted partners.">
 <meta name="twitter:image" content="https://cartelfxofficial.in/assets/og.jpg">
 <meta name="twitter:image:alt" content="Cartel FX Official - Yash Sonar">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23000000' stroke='%23FFFFFF' stroke-opacity='.5' stroke-width='2'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Georgia,serif' font-size='22' font-weight='700' fill='%23FFFFFF'%3ECF%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -105,12 +108,10 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
 /* Header */
 .site-header{border-bottom:1px solid var(--line-soft);background:rgba(0,0,0,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .nav{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:inline-flex;align-items:center;gap:10px;font-family:"Cinzel",Georgia,serif;letter-spacing:.2em;font-size:.82rem;color:var(--text)}
-.brand-mark{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:.62rem;letter-spacing:.05em;background:rgba(255,255,255,.03);transition:border-color .22s,color .22s,box-shadow .22s;overflow:hidden}
-.brand-mark img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(100%) contrast(1.06);transition:filter .22s ease}
-.brand:hover .brand-mark img,.brand:focus-visible .brand-mark img{filter:grayscale(0%) contrast(1.02)}
-.brand:hover,.brand:focus-visible{color:var(--gold-soft)}
-.brand:hover .brand-mark,.brand:focus-visible .brand-mark{border-color:var(--gold);box-shadow:0 0 16px rgba(212,175,55,.3)}
+.brand{display:inline-flex;align-items:center;color:var(--text)}
+.brand-logo{display:block;height:32px;width:auto;filter:grayscale(100%) brightness(1.25) contrast(1.02);transition:filter .22s ease}
+.brand:hover .brand-logo,.brand:focus-visible .brand-logo{filter:grayscale(0%) brightness(1.05) contrast(1.02)}
+@media(max-width:420px){.brand-logo{height:28px}}
 .nav-pill{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(232,211,160,.45);font-size:.74rem;font-weight:600;letter-spacing:.04em;color:var(--gold-soft);background:rgba(212,175,55,.07)}
 .nav-pill svg{width:13px;height:13px;stroke:currentColor;stroke-width:1.6;fill:none}
 .nav-pill:hover,.nav-pill:focus-visible{background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#1a1405;border-color:transparent;box-shadow:0 0 22px rgba(212,175,55,.35)}
@@ -128,11 +129,19 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
 .id-copy{padding:6px 0;min-width:0}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.64rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:14px}
 .eyebrow::before{content:"";width:22px;height:1px;background:var(--gold);flex-shrink:0}
-.name{font-family:"Inter",system-ui,-apple-system,sans-serif;font-size:clamp(1.9rem,3.6vw,3.4rem);line-height:1.04;letter-spacing:-.01em;font-weight:600;margin-bottom:10px;color:transparent;background:linear-gradient(180deg,#FFFFFF 35%,#E8D3A0 100%);-webkit-background-clip:text;background-clip:text;text-shadow:none;filter:drop-shadow(0 2px 14px rgba(0,0,0,.85))}
+.name{font-family:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;font-size:clamp(1.9rem,3.6vw,3.4rem);line-height:1.04;letter-spacing:-.01em;font-weight:600;margin-bottom:10px;color:transparent;background:linear-gradient(180deg,#FFFFFF 35%,#E8D3A0 100%);-webkit-background-clip:text;background-clip:text;text-shadow:none;filter:drop-shadow(0 2px 14px rgba(0,0,0,.85))}
 .identity{font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text2);margin-bottom:14px}
 .positioning{font-size:.92rem;line-height:1.75;color:#a9b0b7;max-width:34ch}
 .chips{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
 .chips span{font-size:.64rem;letter-spacing:.06em;color:var(--text2);padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
+
+/* Tagline */
+.tagline{margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft);display:grid;gap:6px}
+.tagline p{display:flex;align-items:baseline;gap:8px;line-height:1.5}
+.tagline p span{flex-shrink:0}
+.tagline-top{font-family:var(--serif,"Bodoni Moda","Didot","Bodoni 72",Georgia,serif);font-size:.92rem;font-weight:600;letter-spacing:.06em;color:var(--gold-soft)}
+.tagline-sub{font-family:var(--serif,"Bodoni Moda","Didot","Bodoni 72",Georgia,serif);font-style:italic;font-size:.88rem;color:var(--text2)}
+@media(max-width:900px){.tagline{margin-top:10px;padding-top:10px;gap:4px}}
 
 /* Link hub */
 .hub-label{font-size:.63rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:12px}
@@ -418,7 +427,7 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
 <script src="cartel-upgrade.js"></script>
 <header class="site-header">
   <div class="container nav">
-    <a class="brand" href="#home" aria-label="Cartel FX home"><span class="brand-mark"><img src="logo.jpeg" alt="Cartel FX Official logo" width="2505" height="2505" decoding="async"></span><span>CARTEL FX</span></a>
+    <a class="brand" href="#home" aria-label="Cartel FX home"><img class="brand-logo" src="assets/logo-header.png" alt="Cartel FX Official logo" width="554" height="120" decoding="async"></a>
     <div class="nav-right">
       <nav class="nav-links" aria-label="Primary">
         <a href="#about">About</a>
@@ -726,7 +735,10 @@ a,button,.link-card,.plan-card{transition:color .25s var(--ease),border-color .2
     <div class="footer-top">
       <div>
         <div class="footer-brand">CARTEL FX</div>
-        <p class="footer-tag">Trade with discipline. Grow with the Cartel.</p>
+        <div class="tagline">
+          <p class="tagline-top"><span aria-hidden="true">&#x1F4C8;</span> Learn &bull; Execute &bull; Grow</p>
+          <p class="tagline-sub"><span aria-hidden="true">&#x1F3AF;</span> Trade with discipline. Build with consistency.</p>
+        </div>
       </div>
       <nav class="footer-nav" aria-label="Footer">
         <a href="#about">About</a><a href="#mentorship-basic">Mentorship</a><a href="#partners">Partners</a><a href="#faq">FAQ</a>

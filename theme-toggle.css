@@ -22,7 +22,7 @@ html[data-theme="light"] .footer{background:rgba(222,222,216,.94)}
 html[data-theme="light"] .hero-id,html[data-theme="light"] .link-hub{text-shadow:none}
 html[data-theme="light"] .name{background-image:linear-gradient(180deg,#0d0d0d 35%,#8a6a12 100%);filter:none}
 html[data-theme="light"] .positioning{color:#55554e}
-html[data-theme="light"] .brand-mark{border-color:rgba(13,13,13,.3);background:rgba(255,255,255,.6)}
+html[data-theme="light"] .brand-logo{filter:brightness(0)}
 html[data-theme="light"] .chips span{background:rgba(255,255,255,.6)}
 html[data-theme="light"] .nav-pill,html[data-theme="light"] .theme-btn{border-color:rgba(122,92,12,.45)}
 html[data-theme="light"] .link-card,html[data-theme="light"] .plan-card,html[data-theme="light"] .plan{background:var(--glass);box-shadow:inset 0 1px 0 #fff,0 8px 24px rgba(20,20,10,.1)}
