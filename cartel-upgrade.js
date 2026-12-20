@@ -1,4 +1,4 @@
-/* Cartel FX upgrade: 150% scale, line-art in empty spaces, Bodoni Moda display font.
+/* Cartel FX upgrade: 130% scale, line-art in empty spaces, Bodoni Moda display font.
    Add ONE line to index.html, directly after the closing </style> tag in <head>:
    <script src="cartel-upgrade.js"></script>                                          */
 (function () {
@@ -16,8 +16,8 @@
   var css = st.textContent.split(/(@media[^{]*\{)/).map(function (p, i) { return i % 2 ? p : rem(p); }).join('');
 
   var EXTRA = `
-/* 150% on wide screens, easing down on smaller ones; phones unchanged */
-@media(min-width:901px){html{font-size:clamp(100%,calc(100% + (100vw - 900px)*.01333),150%)}}
+/* 130% on wide screens, easing down on smaller ones; phones unchanged */
+@media(min-width:901px){html{font-size:clamp(100%,calc(100% + (100vw - 900px)*.01333),130%)}}
 
 /* Type */
 :root{--serif:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif}

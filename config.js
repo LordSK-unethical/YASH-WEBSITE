@@ -5,6 +5,7 @@ window.CONFIG = {
     instagram: "https://www.instagram.com/cartelfxofficial_",
     winprofx: "https://yashsonar5.winprofxpartner.com",
     pipstone: "https://pipstonecapital.com/",
+    ecmarkets: "https://ib.ecmarkets.com/PL/2/DWN7X",
     enrollBasic: "https://wa.me/917972024586?text=Hi%20Yash%2C%20I%20want%20to%20enroll%20in%20Basic%20Mentorship",
     enroll1on1: "https://wa.me/917972024586?text=Hi%20Yash%2C%20I%20want%20to%201-on-1%20Mentorship",
     youtube: "https://www.youtube.com/@CartelFX05"
