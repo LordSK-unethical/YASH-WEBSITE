@@ -40,7 +40,8 @@
 .candles .trend{stroke:var(--gold-bright);stroke-width:1.6}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes draw{to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:no-preference){.candles .trend{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 5s .6s var(--ease) forwards}}
+@keyframes candleScroll{from{transform:translateX(-564px)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:no-preference){.candles .trend{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 5s .6s var(--ease) forwards}.candle-scroll{animation:candleScroll 36s linear infinite}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(212,175,55,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,.07) 1px,transparent 1px);background-size:4.5rem 4.5rem;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 28% 72%,#000,transparent 72%);mask-image:radial-gradient(ellipse 70% 80% at 28% 72%,#000,transparent 72%)}
 .hero>.candles{left:0;bottom:0;width:min(36vw,30rem);opacity:.5}
 .portrait-wrap .dial{width:190%;left:-45%;top:-32%;opacity:.45;z-index:-2}
@@ -71,6 +72,17 @@
 .pc-price{font-size:1.02rem}
 .pc-cta{font-size:.68rem}
 }
+
+/* More trading artwork */
+.fib,.volume,.waves,.pairs{-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+@media(prefers-reduced-motion:no-preference){.waves .w{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 6s .8s var(--ease) forwards}}
+.hero>.fib{right:2%;top:1rem;width:min(20vw,17rem);opacity:.22}
+.hero>.volume{right:0;bottom:0;width:min(30vw,26rem);opacity:.28}
+#about .fib{right:2%;top:2rem;width:min(22vw,19rem);opacity:.28}
+#mentorship .waves{left:0;bottom:1rem;width:min(28vw,25rem);opacity:.32}
+#partners .volume{left:0;bottom:1rem;width:min(28vw,24rem);opacity:.3}
+#faq .fib{right:3%;bottom:2rem;width:min(22vw,19rem);opacity:.3}
+#partners .pairs{right:2%;top:5rem;width:min(26vw,22rem);opacity:.28}
 
 /* Phones & tablets: lighter rendering. No blur filters, no black-on-black shadows, no endless motion. */
 @media(max-width:900px){.hero,.section{isolation:auto;overflow:visible}}
@@ -120,17 +132,62 @@
       var w = tl.slice(Math.max(0, i - 3), i + 1), m = w.reduce(function (s, v) { return s + v[1]; }, 0) / w.length;
       return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + m.toFixed(1);
     }).join(' ');
+    /* two copies 564 units apart (the candle spacing period) inside a track:
+       the track slides right by exactly one copy, so the loop is seamless */
+    var one = function (ox) {
+      return '<g transform="translate(' + ox + ' 0)">' + body +
+        '<path class="trend" pathLength="1" d="' + d + '"/></g>';
+    };
     return '<svg class="art candles" viewBox="0 0 600 300" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor">' +
-      '<path d="M0 60H600M0 120H600M0 180H600M0 240H600" stroke-dasharray="2 8" opacity=".3"/>' + body +
-      '<path class="trend" pathLength="1" d="' + d + '"/></g></svg>';
+      '<path d="M0 60H600M0 120H600M0 180H600M0 240H600" stroke-dasharray="2 8" opacity=".3"/>' +
+      '<g class="candle-scroll">' + one(0) + one(564) + '</g></g></svg>';
+  }
+  function fib() {
+    var L = [0, .236, .382, .5, .618, .786, 1], g = '', i, y;
+    for (i = 0; i < L.length; i++) {
+      y = 20 + L[i] * 200;
+      g += '<path d="M0 ' + y + 'H300" stroke-dasharray="2 6" opacity=".35"/><text x="4" y="' + (y - 4) + '" font-size="9" fill="currentColor" stroke="none" opacity=".5" font-family="Georgia,serif">' + L[i] + '</text>';
+    }
+    return '<svg class="art fib" viewBox="0 0 300 240" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor">' + g +
+      '<path d="M24 220 110 40 170 130 262 20" stroke-width="1.4" opacity=".7"/>' +
+      '<circle cx="24" cy="220" r="3.5" fill="currentColor"/><circle cx="110" cy="40" r="3.5" fill="currentColor"/><circle cx="170" cy="130" r="3.5" fill="currentColor"/><circle cx="262" cy="20" r="3.5" fill="currentColor"/></g></svg>';
+  }
+  function volume(seed) {
+    var r = rng(seed), b = '', d = '', i, h, x;
+    for (i = 0; i < 30; i++) {
+      h = 14 + r() * 70 + (i % 7 === 3 ? 30 : 0); x = 6 + i * 9.6;
+      b += '<rect x="' + x.toFixed(1) + '" y="' + (110 - h).toFixed(1) + '" width="6" height="' + h.toFixed(1) + '"' + (r() > .45 ? ' fill="currentColor" fill-opacity=".18"' : '') + '/>';
+      d += (i ? 'L' : 'M') + (x + 3).toFixed(1) + ' ' + (70 - Math.sin(i / 4) * 22 - i * .8).toFixed(1) + ' ';
+    }
+    return '<svg class="art volume" viewBox="0 0 300 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor"><path d="M0 112H300" opacity=".5"/>' + b +
+      '<path d="' + d + '" stroke="var(--gold-bright)" opacity=".8"/></g></svg>';
+  }
+  function waves() {
+    var a = '', b = '', x, y;
+    for (x = 0; x <= 300; x += 5) {
+      y = 80 + 28 * Math.sin(x / 24) + 10 * Math.sin(x / 8.5);
+      a += (x ? 'L' : 'M') + x + ' ' + y.toFixed(1) + ' ';
+      b += (x ? 'L' : 'M') + x + ' ' + (y + 34 - 8 * Math.sin(x / 40)).toFixed(1) + ' ';
+    }
+    return '<svg class="art waves" viewBox="0 0 300 160" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor">' +
+      '<rect x="0" y="108" width="300" height="26" fill="currentColor" fill-opacity=".06" stroke="none"/>' +
+      '<path d="M0 40H300M0 120H300" stroke-dasharray="2 8" opacity=".4"/><path d="' + b + '" opacity=".3"/>' +
+      '<path class="w" pathLength="1" d="' + a + '" stroke="var(--gold-bright)" stroke-width="1.5"/></g></svg>';
+  }
+  function pairs() {
+    return '<svg class="art pairs" viewBox="0 0 300 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width=".8" font-family="Bodoni Moda,Georgia,serif" font-size="44">' +
+      '<text x="0" y="46">EUR/USD</text><text x="40" y="104" opacity=".55">XAU/USD</text><path d="M0 62H290" stroke-dasharray="1 5" opacity=".4"/></g></svg>';
   }
   var placed = false, narrow = window.matchMedia('(max-width:900px)');
   function place() {
     if (placed || narrow.matches || document.readyState === 'loading') return;
     placed = true;
-    [['#home', candles(3)], ['.portrait-wrap', dial()], ['#about > .container', dial()],
-     ['#mentorship > .container', candles(11)], ['#partners > .container', dial()],
-     ['#faq > .container', candles(5)], ['#contact > .container', dial()]
+    [['#home', candles(3)], ['#home', fib()], ['#home', volume(7)], ['.portrait-wrap', dial()],
+     ['#about > .container', dial()], ['#about > .container', fib()],
+     ['#mentorship > .container', candles(11)], ['#mentorship > .container', waves()],
+     ['#partners > .container', dial()], ['#partners > .container', volume(21)], ['#partners > .container', pairs()],
+     ['#faq > .container', candles(5)], ['#faq > .container', fib()],
+     ['#contact > .container', dial()]
     ].forEach(function (a) {
       var el = document.querySelector(a[0]);
       if (el) el.insertAdjacentHTML('afterbegin', a[1]);
