@@ -80,7 +80,6 @@
 .hero>.volume{right:0;bottom:0;width:min(30vw,26rem);opacity:.28}
 #about .fib{right:2%;top:2rem;width:min(22vw,19rem);opacity:.28}
 #mentorship .waves{left:0;bottom:1rem;width:min(28vw,25rem);opacity:.32}
-#partners .volume{left:0;bottom:1rem;width:min(28vw,24rem);opacity:.3}
 #faq .fib{right:3%;bottom:2rem;width:min(22vw,19rem);opacity:.3}
 #partners .pairs{right:2%;top:5rem;width:min(26vw,22rem);opacity:.28}
 
@@ -185,7 +184,7 @@
     [['#home', candles(3)], ['#home', fib()], ['#home', volume(7)], ['.portrait-wrap', dial()],
      ['#about > .container', dial()], ['#about > .container', fib()],
      ['#mentorship > .container', candles(11)], ['#mentorship > .container', waves()],
-     ['#partners > .container', dial()], ['#partners > .container', volume(21)], ['#partners > .container', pairs()],
+     ['#partners > .container', dial()], ['#partners > .container', pairs()],
      ['#faq > .container', candles(5)], ['#faq > .container', fib()],
      ['#contact > .container', dial()]
     ].forEach(function (a) {
