@@ -175,7 +175,7 @@
   }
   function pairs() {
     return '<svg class="art pairs" viewBox="0 0 300 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width=".8" font-family="Bodoni Moda,Georgia,serif" font-size="44">' +
-      '<text x="0" y="46">EUR/USD</text><text x="40" y="104" opacity=".55">XAU/USD</text><path d="M0 62H290" stroke-dasharray="1 5" opacity=".4"/></g></svg>';
+      '<text x="0" y="46"></text><text x="40" y="104" opacity=".55">XAU/USD</text><path d="M0 62H290" stroke-dasharray="1 5" opacity=".4"/></g></svg>';
   }
   var placed = false, narrow = window.matchMedia('(max-width:900px)');
   function place() {
