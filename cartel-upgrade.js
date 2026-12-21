@@ -21,6 +21,10 @@
 
 /* Type */
 :root{--serif:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif}
+
+/* Artwork palette: gold on dark, deeper amber on light so fine lines stay legible */
+:root{--art:var(--gold);--art-bright:var(--gold-bright);--art-scale:1}
+html[data-theme="light"]{--art:#8a6508;--art-bright:#b2860a;--art-scale:1.5}
 .h2,.plan h3,.community-block h3,.price-amt,.faq-q,.pname{font-family:var(--serif)}
 .h2{font-size:clamp(2rem,3.9vw,3.1rem);font-weight:500;line-height:1.08;letter-spacing:-.015em;max-width:16ch}
 .plan h3{font-size:1.7rem;font-weight:600}
@@ -34,22 +38,23 @@
 /* Artwork */
 .hero,.section{position:relative;isolation:isolate;overflow:hidden}
 .container{position:relative}
-.art{position:absolute;z-index:-1;pointer-events:none;color:var(--gold);height:auto}
+.art{position:absolute;z-index:-1;pointer-events:none;color:var(--art);height:auto}
 .dial{display:none !important}
 .candles{aspect-ratio:2/1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
-.candles .trend{stroke:var(--gold-bright);stroke-width:1.6}
+.candles .trend{stroke:var(--art-bright);stroke-width:1.6}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes candleScroll{from{transform:translateX(-564px)}to{transform:translateX(0)}}
 @media(prefers-reduced-motion:no-preference){.candles .trend{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 5s .6s var(--ease) forwards}.candle-scroll{animation:candleScroll 36s linear infinite}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(212,175,55,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,.07) 1px,transparent 1px);background-size:4.5rem 4.5rem;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 28% 72%,#000,transparent 72%);mask-image:radial-gradient(ellipse 70% 80% at 28% 72%,#000,transparent 72%)}
-.hero>.candles{left:0;bottom:0;width:min(36vw,30rem);opacity:.5}
-.portrait-wrap .dial{width:190%;left:-45%;top:-32%;opacity:.45;z-index:-2}
-#about .dial{left:-5%;bottom:-3rem;width:min(32vw,27rem);opacity:.32}
-#mentorship .candles{right:0;top:-.5rem;width:min(42vw,38rem);opacity:.45}
-#partners .dial{right:0;top:-2rem;width:min(26vw,22rem);opacity:.34}
-#faq .candles{right:0;top:3rem;width:min(26vw,24rem);opacity:.4}
-#contact .dial{right:-3%;top:-4rem;width:min(30vw,26rem);opacity:.32}
+html[data-theme="light"] .hero::before{background-image:linear-gradient(rgba(138,101,8,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(138,101,8,.16) 1px,transparent 1px)}
+.hero>.candles{left:0;bottom:0;width:min(36vw,30rem);opacity:calc(var(--art-scale) * .5)}
+.portrait-wrap .dial{width:190%;left:-45%;top:-32%;opacity:calc(var(--art-scale) * .45);z-index:-2}
+#about .dial{left:-5%;bottom:-3rem;width:min(32vw,27rem);opacity:calc(var(--art-scale) * .32)}
+#mentorship .candles{right:0;top:-.5rem;width:min(42vw,38rem);opacity:calc(var(--art-scale) * .45)}
+#partners .dial{right:0;top:-2rem;width:min(26vw,22rem);opacity:calc(var(--art-scale) * .34)}
+#faq .candles{right:0;top:3rem;width:min(26vw,24rem);opacity:calc(var(--art-scale) * .4)}
+#contact .dial{right:-3%;top:-4rem;width:min(30vw,26rem);opacity:calc(var(--art-scale) * .32)}
 @media(max-width:900px){.art,.hero::before{display:none}}
 
 /* Mentorship cards: a little smaller (desktop only) */
@@ -76,12 +81,12 @@
 /* More trading artwork */
 .fib,.volume,.waves,.pairs{-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
 @media(prefers-reduced-motion:no-preference){.waves .w{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 6s .8s var(--ease) forwards}}
-.hero>.fib{right:2%;top:1rem;width:min(20vw,17rem);opacity:.22}
-.hero>.volume{right:0;bottom:0;width:min(30vw,26rem);opacity:.28}
-#about .fib{right:2%;top:2rem;width:min(22vw,19rem);opacity:.28}
-#mentorship .waves{left:0;bottom:1rem;width:min(28vw,25rem);opacity:.32}
-#faq .fib{right:3%;bottom:2rem;width:min(22vw,19rem);opacity:.3}
-#partners .pairs{right:2%;top:5rem;width:min(26vw,22rem);opacity:.28}
+.hero>.fib{right:2%;top:1rem;width:min(20vw,17rem);opacity:calc(var(--art-scale) * .22)}
+.hero>.volume{right:0;bottom:0;width:min(30vw,26rem);opacity:calc(var(--art-scale) * .28)}
+#about .fib{right:2%;top:2rem;width:min(22vw,19rem);opacity:calc(var(--art-scale) * .28)}
+#mentorship .waves{left:0;bottom:1rem;width:min(28vw,25rem);opacity:calc(var(--art-scale) * .32)}
+#faq .fib{right:3%;bottom:2rem;width:min(22vw,19rem);opacity:calc(var(--art-scale) * .3)}
+#partners .pairs{right:2%;top:5rem;width:min(26vw,22rem);opacity:calc(var(--art-scale) * .28)}
 
 /* Phones & tablets: lighter rendering. No blur filters, no black-on-black shadows, no endless motion. */
 @media(max-width:900px){.hero,.section{isolation:auto;overflow:visible}}
@@ -159,7 +164,7 @@
       d += (i ? 'L' : 'M') + (x + 3).toFixed(1) + ' ' + (70 - Math.sin(i / 4) * 22 - i * .8).toFixed(1) + ' ';
     }
     return '<svg class="art volume" viewBox="0 0 300 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor"><path d="M0 112H300" opacity=".5"/>' + b +
-      '<path d="' + d + '" stroke="var(--gold-bright)" opacity=".8"/></g></svg>';
+      '<path d="' + d + '" stroke="var(--art-bright)" opacity=".8"/></g></svg>';
   }
   function waves() {
     var a = '', b = '', x, y;
@@ -171,7 +176,7 @@
     return '<svg class="art waves" viewBox="0 0 300 160" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor">' +
       '<rect x="0" y="108" width="300" height="26" fill="currentColor" fill-opacity=".06" stroke="none"/>' +
       '<path d="M0 40H300M0 120H300" stroke-dasharray="2 8" opacity=".4"/><path d="' + b + '" opacity=".3"/>' +
-      '<path class="w" pathLength="1" d="' + a + '" stroke="var(--gold-bright)" stroke-width="1.5"/></g></svg>';
+      '<path class="w" pathLength="1" d="' + a + '" stroke="var(--art-bright)" stroke-width="1.5"/></g></svg>';
   }
   function pairs() {
     return '<svg class="art pairs" viewBox="0 0 300 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width=".8" font-family="Bodoni Moda,Georgia,serif" font-size="44">' +

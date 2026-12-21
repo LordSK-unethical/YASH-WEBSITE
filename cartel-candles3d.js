@@ -29,10 +29,14 @@
     this.barStart = now; this.slideStart = -1e9; this.lastTick = now;
     this.lo = 90; this.hi = 110; this.fitted = false;
     this.phase = Math.random() * 6;
-    var cs = getComputedStyle(cv);
-    this.base = cs.color || '#d4af37';
-    this.bright = getComputedStyle(document.documentElement).getPropertyValue('--gold-bright').trim() || '#f3d77a';
+    this.refresh();
   }
+  Chart.prototype.refresh = function () {
+    var rs = getComputedStyle(document.documentElement);
+    this.base = getComputedStyle(this.cv).color || '#d4af37';
+    this.bright = rs.getPropertyValue('--art-bright').trim() ||
+                  rs.getPropertyValue('--gold-bright').trim() || '#f3d77a';
+  };
   Chart.prototype.step = function (p) {
     return (Math.random() - 0.5) * 1.5 + (100 - p) * 0.004;
   };
@@ -190,6 +194,13 @@
     });
   }) : null;
 
+  /* canvas colours are cached at construction: re-read the theme palette on swap */
+  if ('MutationObserver' in window) {
+    new MutationObserver(function () {
+      charts.forEach(function (c) { c.refresh(); if (reduce) c.draw(performance.now()); });
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+
   /* the old SVG faded both ends by 18%, which would hide the first candles while the
      chart builds from the left, so use a much thinner fade */
   var fade = document.createElement('style');
@@ -206,7 +217,7 @@
       svgs[i].parentNode.replaceChild(cv, svgs[i]);
       ch = new Chart(cv); charts.push(ch);
       io && io.observe(cv);
-      if (reduce) { ch.draw(performance.now()); ch.draw = ch.update = function () {}; }
+      if (reduce) { ch.draw(performance.now()); ch.update = function () {}; }
     }
     if (charts.length && !running && !reduce) { running = true; requestAnimationFrame(frame); }
   }
