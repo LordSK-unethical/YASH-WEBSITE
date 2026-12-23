@@ -499,6 +499,7 @@ html[data-theme="light"] .link-card.pf-card:hover,html[data-theme="light"] .link
 </style>
 <link rel="stylesheet" href="theme-toggle.css">
 <script src="theme-toggle.js"></script>
+<link rel="stylesheet" href="mobile-declutter.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -604,19 +605,19 @@ html[data-theme="light"] .link-card.pf-card:hover,html[data-theme="light"] .link
             </a>
           </div>
           <div class="partner-pair">
-            <a class="link-card partner pf-card pf-5ers" data-link="the5ers" href="https://the5ers.com/" target="_blank" rel="noopener noreferrer">
+            <a class="link-card partner pf-card pf-5ers" data-link="the5ers" data-splash data-splash-code="CARTEL555" data-splash-lead="Best for CFD and Futures Accounts" data-splash-off="The5ers prop firm" data-splash-name="The5ers" href="https://the5ers.com/" target="_blank" rel="noopener noreferrer">
               <span class="lc-icon pf-icon" aria-hidden="true"><img src="assets/site-assets/the5ers/icon.svg" alt="" width="28" height="24" loading="lazy" decoding="async"></span>
               <span class="lc-body"><span class="lc-title">The5ers</span><span class="lc-sub">Prop firm · Since 2016</span></span>
               <span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
             </a>
-            <a class="link-card partner pf-card pf-ftm" data-link="ftm" href="https://fundedtradermarkets.com/" target="_blank" rel="noopener noreferrer">
+            <a class="link-card partner pf-card pf-ftm" data-link="ftm" data-splash data-splash-mode="notice" data-splash-title="Funded Trader Markets is coming soon" data-splash-off="Till then try our other options" data-splash-name="Funded Trader Markets" href="https://fundedtradermarkets.com/" target="_blank" rel="noopener noreferrer">
               <span class="lc-icon pf-icon" aria-hidden="true"><img src="assets/site-assets/fundedtradermarkets/icon.svg" alt="" width="53" height="60" loading="lazy" decoding="async"></span>
-              <span class="lc-body"><span class="lc-title">Funded Trader Markets</span><span class="lc-sub">Prop firm · Instant funding</span></span>
+              <span class="lc-body"><span class="lc-title">Funded Trader Markets</span><span class="lc-sub">Prop firm · Coming soon</span></span>
               <span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
             </a>
           </div>
           <div class="link-card partner partner-wide">
-            <a class="pw-link" data-link="pipstone" href="https://REPLACE_PIPSTONE_AFFILIATE_LINK" target="_blank" rel="noopener noreferrer">
+            <a class="pw-link" data-link="pipstone" data-splash data-splash-name="Pipstone" href="https://REPLACE_PIPSTONE_AFFILIATE_LINK" target="_blank" rel="noopener noreferrer">
               <span class="partner-mark"><img src="assets/site-assets/pipstone/files/LoAT7G3sHADNMjPxkmyxd5gm7I.webp" alt="Pipstone logo" width="1001" height="164" loading="lazy" decoding="async"></span>
               <span class="lc-body"><span class="lc-title">Pipstone</span><span class="lc-sub">Prop firm partner</span></span>
               <span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
@@ -865,8 +866,8 @@ html[data-theme="light"] .link-card.pf-card:hover,html[data-theme="light"] .link
 </footer>
 <div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title" aria-hidden="true">
   <div class="splash-inner">
-    <p class="splash-title" id="splash-title">Use Code <span class="code">YASHBOGO</span><br>To Get Buy 1 Get 1 Free account worth same account size</p>
-    <p class="splash-off">5% discount</p>
+    <p class="splash-title" id="splash-title"><span id="splash-prefix">Use Code </span><span class="code" id="splash-code">YASHBOGO</span><br><span id="splash-lead">To Get Buy 1 Get 1 Free account worth same account size</span></p>
+    <p class="splash-off" id="splash-off">5% discount</p>
     <div class="splash-bar" id="splash-bar" role="progressbar" aria-label="Redirecting to Pipstone" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="splash-fill"></span></div>
     <p class="splash-msg" id="splash-msg" role="status" aria-live="polite"></p>
     <button class="splash-skip" id="splash-cancel" type="button">Cancel</button>
@@ -947,22 +948,28 @@ html[data-theme="light"] .link-card.pf-card:hover,html[data-theme="light"] .link
     });
   });
 
-  /* Pipstone splash: copies the code, shows a 4s progress bar, then continues to the partner link */
+  /* Partner splash: copies the code, shows a 4s progress bar, then continues to the partner link */
   (function(){
     const splash = document.getElementById('splash');
     const fill = document.getElementById('splash-fill');
     const bar = document.getElementById('splash-bar');
     const msg = document.getElementById('splash-msg');
     const cancel = document.getElementById('splash-cancel');
+    const codeEl = document.getElementById('splash-code');
+    const prefixEl = document.getElementById('splash-prefix');
+    const leadEl = document.getElementById('splash-lead');
+    const offEl = document.getElementById('splash-off');
     if (!splash || !fill || !msg) return;
     const DURATION = 4000;
-    let raf = 0, lastFocus = null, running = false;
+    const defaultLead = leadEl ? leadEl.textContent : '';
+    const defaultOff = offEl ? offEl.textContent : '';
+    let raf = 0, lastFocus = null, running = false, activeCode = code;
 
     async function copyCode(){
-      try { await navigator.clipboard.writeText(code); return true; }
+      try { await navigator.clipboard.writeText(activeCode); return true; }
       catch(e){
         try {
-          const ta = document.createElement('textarea'); ta.value = code; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          const ta = document.createElement('textarea'); ta.value = activeCode; ta.style.position = 'fixed'; ta.style.opacity = '0';
           document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
         } catch(err){ return false; }
       }
@@ -979,15 +986,25 @@ html[data-theme="light"] .link-card.pf-card:hover,html[data-theme="light"] .link
       running = true; lastFocus = a;
       const url = a.getAttribute('href');
       const usable = url && url !== '#' && !/REPLACE|XXXX|PLACEHOLDER|EXAMPLE/i.test(url);
+      const notice = a.dataset.splashMode === 'notice';
+      activeCode = a.dataset.splashCode || code;
+      if (prefixEl) prefixEl.style.display = notice ? 'none' : '';
+      if (codeEl) { codeEl.style.display = notice ? 'none' : ''; codeEl.textContent = activeCode; }
+      if (leadEl) leadEl.textContent = notice ? (a.dataset.splashTitle || '') : (a.dataset.splashLead || defaultLead);
+      if (offEl) offEl.textContent = notice ? (a.dataset.splashOff || '') : (a.dataset.splashOff || defaultOff);
+      if (bar) { bar.style.display = notice ? 'none' : ''; bar.setAttribute('aria-label', 'Redirecting to ' + (a.dataset.splashName || 'partner')); }
+      msg.style.display = notice ? 'none' : '';
+      cancel.textContent = notice ? 'Close' : 'Cancel';
       splash.classList.add('show'); splash.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
       msg.classList.remove('ok'); msg.textContent = '';
+      cancel.focus();
+      if (notice) return;
       copyCode().then(ok => {
         if (!running) return;
-        msg.textContent = ok ? 'Promo code auto copied' : 'Copy this code: ' + code;
+        msg.textContent = ok ? 'Promo code auto copied' : 'Copy this code: ' + activeCode;
         msg.classList.add('ok');
       });
-      cancel.focus();
       const start = performance.now();
       (function tick(now){
         if (!running) return;
@@ -998,7 +1015,7 @@ html[data-theme="light"] .link-card.pf-card:hover,html[data-theme="light"] .link
         if (usable) window.location.assign(url); else close();
       })(start);
     }
-    document.querySelectorAll('[data-link="pipstone"]').forEach(a => {
+    document.querySelectorAll('a[data-splash]').forEach(a => {
       a.addEventListener('click', e => { e.preventDefault(); open(a); });
     });
     cancel.addEventListener('click', close);

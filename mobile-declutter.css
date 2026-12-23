@@ -1,0 +1,60 @@
+/* Phone-only layout cleanup. Colours, fonts, content and desktop are unchanged. */
+@media (max-width:600px){
+
+  /* Header */
+  .nav-right{gap:8px}
+  .nav-pill svg{display:none}
+
+  /* Hero: photo beside the name, bio gets the full width */
+  .hero{padding:22px 0 32px}
+  .hero-grid{gap:28px}
+  .hero-id{display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-rows:auto auto auto auto;column-gap:18px;row-gap:0;align-items:center}
+  .id-copy{display:contents}
+  .portrait-wrap{grid-column:1;grid-row:1 / 4;width:92px}
+  .eyebrow{grid-column:2;grid-row:1;justify-self:start;align-self:end;margin-bottom:6px}
+  .name{grid-column:2;grid-row:2}
+  .identity{grid-column:2;grid-row:3;align-self:start;margin:0}
+  .positioning{grid-column:1 / -1;grid-row:4;display:block;margin-top:16px;font-size:.85rem;line-height:1.7}
+
+  /* More air, less shadow */
+  .link-list{gap:12px}
+  .link-card,.plan-card{box-shadow:none}
+  .ig-pair,.plan-pair,.partner-pair{gap:10px}
+
+  /* Clear sections */
+  .ig-pair::before,
+  .plan-pair::before,
+  .partner-pair + .partner-pair::before,
+  .partner-group-label{grid-column:1 / -1;margin-top:8px;padding-top:16px;border-top:1px solid var(--line-soft);font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .ig-pair::before{content:"Follow"}
+  .plan-pair::before{content:"Mentorship"}
+  .partner-pair + .partner-pair::before{content:"Prop firms"}
+  .partner-group-label::after{display:none}
+
+  /* Telegram card: badge moves to the corner so the title has room */
+  .link-card.primary{margin-top:4px;padding:16px 14px}
+  .link-card.primary .badge{display:inline-block;position:absolute;top:-8px;right:14px}
+  .link-card.primary .lc-sub{white-space:normal}
+
+  /* Side-by-side cards become tidy centred tiles */
+  .ig-pair .link-card,
+  .partner-pair .link-card.partner{flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:0;padding:16px 10px;text-align:center}
+  .ig-pair .lc-arrow,
+  .partner-pair .lc-arrow{display:none}
+  .ig-pair .lc-body,
+  .partner-pair .lc-body{flex:none;width:100%}
+  .partner-pair .lc-top{display:flex;justify-content:center;width:100%}
+  .partner-pair .partner-mark{justify-content:center}
+
+  /* Easier to read */
+  .lc-sub,.pc-sub{font-size:.72rem}
+  .ig-pair .lc-title,.link-card.partner .lc-title{font-size:.84rem}
+  .ig-pair .lc-sub,.link-card.partner .lc-sub{font-size:.72rem;white-space:normal}
+
+  /* Mentorship and Pipstone cards */
+  .plan-card{gap:8px;padding:16px 14px 14px}
+  .pc-title{font-size:.86rem}
+  .pc-foot{margin-top:auto;padding-top:10px}
+  .partner-wide .pw-link{padding:14px}
+  .partner-wide .coupon-row{padding:12px 14px}
+}
