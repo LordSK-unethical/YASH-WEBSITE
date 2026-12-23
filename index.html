@@ -241,6 +241,39 @@ html[data-theme="light"] .ig-silver:hover,html[data-theme="light"] .ig-silver:fo
 @media(max-width:420px){.partner-wide .pw-link{min-height:48px;padding:9px 12px;gap:10px}.partner-wide .partner-mark{width:92px;min-width:92px}.partner-wide .coupon-row{padding:8px 12px 9px}}
 @media(min-width:901px) and (max-height:760px){.partner-wide .pw-link{min-height:44px;padding:7px 14px}.partner-wide .coupon-row{padding:6px 14px 7px}}
 
+/* Prop firm cards: each card wears its firm's website theme, always framed in gold */
+.link-card.partner.pf-card{
+  --text:#fff;--text2:#e7eaee;--muted:#a6adb6;--line:rgba(255,255,255,.18);--line-soft:rgba(255,255,255,.1);
+  border-color:rgba(212,175,55,.62);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(212,175,55,.12),0 10px 28px rgba(0,0,0,.35);
+}
+.link-card.partner.pf-card::before{content:"";position:absolute;left:14px;right:14px;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--pf-a),transparent);opacity:.55;pointer-events:none}
+.link-card.partner.pf-card:hover,.link-card.partner.pf-card:focus-visible{
+  border-color:var(--gold-bright);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 30px rgba(212,175,55,.3),0 12px 32px rgba(0,0,0,.45);
+}
+.link-card.pf-5ers{
+  --pf-a:#ddfd6c;
+  --pf-bg:radial-gradient(140% 190% at 0% 0%,rgba(221,253,108,.16),rgba(221,253,108,0) 58%),linear-gradient(180deg,rgba(23,23,21,.9),rgba(4,4,4,.95));
+  background:var(--pf-bg);
+}
+.link-card.pf-ftm{
+  --pf-a:#4a9eff;
+  --pf-bg:radial-gradient(140% 190% at 100% 0%,rgba(74,158,255,.26),rgba(74,158,255,0) 60%),radial-gradient(130% 170% at 0% 100%,rgba(0,200,232,.14),rgba(0,200,232,0) 55%),linear-gradient(180deg,#0a1222,#050a15);
+  background:var(--pf-bg);
+}
+html[data-theme="light"] .link-card.pf-card{background:var(--pf-bg);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(184,144,31,.2),0 8px 24px rgba(20,20,10,.18)}
+html[data-theme="light"] .link-card.pf-card:hover,html[data-theme="light"] .link-card.pf-card:focus-visible{border-color:var(--gold-bright);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 26px rgba(184,144,31,.34),0 10px 28px rgba(20,20,10,.2)}
+.pf-card .pf-icon img{width:18px;height:18px;object-fit:contain;display:block}
+.pf-5ers .pf-icon{background:rgba(221,253,108,.1);border-color:rgba(221,253,108,.45)}
+.pf-ftm .pf-icon{background:linear-gradient(160deg,rgba(74,158,255,.22),rgba(0,200,232,.1));border-color:rgba(130,190,255,.5)}
+.pf-5ers .lc-arrow{color:rgba(221,253,108,.8)}
+.pf-ftm .lc-arrow{color:rgba(130,190,255,.85)}
+.pf-5ers:hover .lc-title,.pf-5ers:focus-visible .lc-title{color:#eaffb0}
+.pf-ftm:hover .lc-title,.pf-ftm:focus-visible .lc-title{color:#9fd0ff}
+.pf-5ers:hover .lc-arrow,.pf-5ers:focus-visible .lc-arrow{color:#ddfd6c}
+.pf-ftm:hover .lc-arrow,.pf-ftm:focus-visible .lc-arrow{color:#82beff}
+
 /* Entrance */
 @keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
@@ -248,7 +281,7 @@ html[data-theme="light"] .ig-silver:hover,html[data-theme="light"] .ig-silver:fo
 .hero-id{animation:rise 1s var(--ease) backwards}
 .hub-label{animation:rise .8s .1s var(--ease) backwards}
 .link-list>*{animation:rise .85s var(--ease) backwards}
-.link-list>*:nth-child(1){animation-delay:.16s}.link-list>*:nth-child(2){animation-delay:.23s}.link-list>*:nth-child(3){animation-delay:.30s}.link-list>*:nth-child(4){animation-delay:.37s}.link-list>*:nth-child(5){animation-delay:.44s}.link-list>*:nth-child(6){animation-delay:.51s}.link-list>*:nth-child(7){animation-delay:.58s}
+.link-list>*:nth-child(1){animation-delay:.16s}.link-list>*:nth-child(2){animation-delay:.23s}.link-list>*:nth-child(3){animation-delay:.30s}.link-list>*:nth-child(4){animation-delay:.37s}.link-list>*:nth-child(5){animation-delay:.44s}.link-list>*:nth-child(6){animation-delay:.51s}.link-list>*:nth-child(7){animation-delay:.58s}.link-list>*:nth-child(8){animation-delay:.65s}
 .portrait-wrap{animation:floaty 7s ease-in-out 1.2s infinite}
 /* scroll reveals (class added and removed by script, so nothing is hidden without JS) */
 .reveal{opacity:0;transform:translateY(22px);filter:blur(10px);transition:opacity .9s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms),filter .9s var(--ease) var(--d,0ms)}
@@ -567,6 +600,18 @@ html[data-theme="light"] .ig-silver:hover,html[data-theme="light"] .ig-silver:fo
                 <span class="partner-mark"><span class="wordmark" aria-hidden="true"><b>EC</b><i>MARKETS</i></span></span>
               </div>
               <span class="lc-body"><span class="lc-title">EC Markets</span><span class="lc-sub"><span class="lc-prefix">Best for </span>Daily Trades</span></span>
+              <span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+            </a>
+          </div>
+          <div class="partner-pair">
+            <a class="link-card partner pf-card pf-5ers" data-link="the5ers" href="https://the5ers.com/" target="_blank" rel="noopener noreferrer">
+              <span class="lc-icon pf-icon" aria-hidden="true"><img src="assets/site-assets/the5ers/icon.svg" alt="" width="28" height="24" loading="lazy" decoding="async"></span>
+              <span class="lc-body"><span class="lc-title">The5ers</span><span class="lc-sub">Prop firm · Since 2016</span></span>
+              <span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+            </a>
+            <a class="link-card partner pf-card pf-ftm" data-link="ftm" href="https://fundedtradermarkets.com/" target="_blank" rel="noopener noreferrer">
+              <span class="lc-icon pf-icon" aria-hidden="true"><img src="assets/site-assets/fundedtradermarkets/icon.svg" alt="" width="53" height="60" loading="lazy" decoding="async"></span>
+              <span class="lc-body"><span class="lc-title">Funded Trader Markets</span><span class="lc-sub">Prop firm · Instant funding</span></span>
               <span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
             </a>
           </div>
